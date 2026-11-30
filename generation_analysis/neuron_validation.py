@@ -35,7 +35,7 @@ import sys
 # The experiment helpers read the analysed model from MINDMATE_MODEL at import time, so it is set first.
 if "--model" in sys.argv:
     _key = sys.argv[sys.argv.index("--model") + 1]
-    if _key in {"llama", "llama2", "emollama", "sarvam"}:
+    if _key in {"llama", "llama2", "emollama", "sarvam", "sarvam_m"}:
         os.environ["MINDMATE_MODEL"] = _key
 
 import argparse  # noqa: E402
@@ -60,6 +60,9 @@ MODELS = {
                  "dose": (0.5, 1.0, 1.5, 2.0), "label": "EmoLLaMA-chat-7B"},
     "sarvam": {"tag": "sarvam_30b", "source": "sarvam", "panel_file": "panels.json", "reference": 3.0,
                "dose": (1.0, 2.0, 3.0, 4.0), "label": "Sarvam-30B"},
+    # Dense Mistral model: the generic (Llama-style) pipeline and doses, like Llama-2 and EmoLLaMA.
+    "sarvam_m": {"tag": "sarvam_m_24b", "source": "llama", "panel_file": "panels.json", "reference": 1.5,
+                 "dose": (0.5, 1.0, 1.5, 2.0), "label": "Sarvam-M 24B"},
 }
 SAMPLE_SEEDS = (11, 23, 37)
 SAMPLED_MESSAGES = 24

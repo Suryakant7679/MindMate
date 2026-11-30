@@ -341,7 +341,7 @@ class ChatApiTests(unittest.TestCase):
     def test_models_endpoint_lists_capabilities_and_memory(self):
         status, payload = Client(self.base).call("GET", "/api/models")
         self.assertEqual(status, 200)
-        self.assertEqual(len(payload["models"]), 4)
+        self.assertEqual(len(payload["models"]), 5)
         self.assertEqual(payload["memory"]["max_loaded"], 1)
         self.assertIn("steering_status", payload["models"][0])
 

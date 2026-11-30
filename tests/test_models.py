@@ -38,10 +38,11 @@ def manager(downloaded=("llama", "emollama"), **kwargs):
 
 
 class RegistryTests(unittest.TestCase):
-    def test_registry_lists_the_four_models_with_separate_result_folders(self):
-        self.assertEqual(set(MODEL_REGISTRY), {"llama", "llama2", "emollama", "sarvam"})
+    def test_registry_lists_the_models_with_separate_result_folders(self):
+        self.assertEqual(set(MODEL_REGISTRY), {"llama", "llama2", "emollama", "sarvam", "sarvam_m"})
         tags = [spec.config.results_tag for spec in MODEL_REGISTRY.values()]
-        self.assertEqual(len(set(tags)), 4)
+        self.assertEqual(len(set(tags)), 5)
+        self.assertIs(MODEL_REGISTRY["sarvam_m"].config.enable_thinking, False)   # its template reasons unless told not to
         self.assertEqual(MODEL_REGISTRY["llama"].config.results_tag, "llama31_8b")       # existing results kept
         self.assertIsNotNone(MODEL_REGISTRY["emollama"].config.chat_template)
 
@@ -117,7 +118,7 @@ class ServerTests(unittest.TestCase):
         server.models.activate("llama")
         status, payload = self.request(server, "do_GET", "/api/models")
         self.assertEqual((status, payload["active"]), (200, "llama"))
-        self.assertEqual(len(payload["models"]), 4)
+        self.assertEqual(len(payload["models"]), 5)
         status, payload = self.request(server, "do_POST", "/api/chat",
                                        {"messages": [{"role": "user", "content": "Hi"}], "model": "emollama"})
         self.assertEqual((status, payload["response"]), (200, "reply from emollama"))   # answered by the new model

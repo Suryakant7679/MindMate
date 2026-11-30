@@ -38,7 +38,7 @@ import sys
 
 if "--model" in sys.argv:                 # the experiment helpers read the analysed model at import time
     _key = sys.argv[sys.argv.index("--model") + 1]
-    if _key in {"llama", "llama2", "emollama", "sarvam"}:
+    if _key in {"llama", "llama2", "emollama", "sarvam", "sarvam_m"}:
         os.environ["MINDMATE_MODEL"] = _key
 
 import argparse  # noqa: E402

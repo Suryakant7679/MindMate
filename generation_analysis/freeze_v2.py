@@ -24,7 +24,7 @@ from backend.config import MODEL_REGISTRY
 
 ROOT = Path("results")
 FROZEN = ROOT / "frozen_v2"
-MODELS = ("llama", "emollama", "llama2")        # llama2 is frozen after its own pipeline has installed a policy
+MODELS = ("llama", "emollama", "llama2", "sarvam_m")   # llama2 / sarvam_m are frozen after their own pipeline installs a policy
 RESULT_TABLES = ("causal_steering/heldout", "causal_steering/recalibration", "causal_steering/splits")
 SKIP = ("generations.jsonl",)          # large raw generations stay where they are (hashed, not copied)
 

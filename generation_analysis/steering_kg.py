@@ -39,7 +39,7 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 if "--model" in sys.argv:                 # common.py reads the analysed model at import time
     _key = sys.argv[sys.argv.index("--model") + 1]
-    if _key in {"llama", "llama2", "emollama", "sarvam"}:
+    if _key in {"llama", "llama2", "emollama", "sarvam", "sarvam_m"}:
         os.environ["MINDMATE_MODEL"] = _key
 
 import pandas as pd  # noqa: E402

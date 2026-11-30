@@ -1,0 +1,8 @@
+{
+ "model": "sarvamai/sarvam-30b",
+ "revision": "2784c524a2f2a08f597adc5530d13ec66079e347",
+ "size": "60G",
+ "removed_at": "2026-11-30T16:03:43",
+ "restore": "huggingface-cli download sarvamai/sarvam-30b --revision 2784c524a2f2a08f597adc5530d13ec66079e347",
+ "note": "removed from the HF cache to free disk; all results/ and panels for sarvam_30b are kept"
+}
