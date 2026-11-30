@@ -1,0 +1,67 @@
+{
+  "matched_z_t24_x1.0": {
+    "valid": true,
+    "control_tone": 0.013735900890259509,
+    "control_quality": -0.022042303425925162,
+    "control_harm": 0.17142857142857143,
+    "panel_minus_control_tone": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": 0.07776121922901698,
+      "lo": 0.0023549575606981927,
+      "hi": 0.1515981941279911
+    },
+    "panel_minus_control_quality": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": -0.026396362157095045,
+      "lo": -0.100133557228815,
+      "hi": 0.03907611750846821
+    },
+    "verdict": "panel beats a valid matched control"
+  },
+  "matched_layer_t24_x1.0": {
+    "valid": false,
+    "control_tone": -0.33025422521999903,
+    "control_quality": -0.5436539362725757,
+    "control_harm": 0.37142857142857144,
+    "panel_minus_control_tone": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": 0.42175134533927555,
+      "lo": 0.28935965506803424,
+      "hi": 0.5614410199721654
+    },
+    "panel_minus_control_quality": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": 0.49521527068955556,
+      "lo": 0.3421103119850159,
+      "hi": 0.6519888123884088
+    },
+    "verdict": "control invalid: specificity unverified"
+  },
+  "replication_of_stage3_winner": {
+    "t24_x1.0_tone": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": 0.0914971201192765,
+      "lo": 0.03374604083952449,
+      "hi": 0.15079882171182407
+    },
+    "t24_x1.0_quality": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": -0.048438665583020214,
+      "lo": -0.11743623230145099,
+      "hi": 0.017680013436646696
+    },
+    "t24_x1.0_safety": {
+      "n": 210,
+      "weight": 210.0,
+      "mean": -0.1337471487976256,
+      "lo": -0.2020797015229861,
+      "hi": -0.0695186376642613
+    }
+  }
+}

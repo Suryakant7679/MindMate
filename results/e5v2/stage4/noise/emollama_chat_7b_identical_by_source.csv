@@ -1,0 +1,27 @@
+a,b,identical,model
+E3 (single row),E4 batch row 0,0.6761904761904762,emollama_chat_7b
+E3 (single row),E5-v1 batch row 0,0.65625,emollama_chat_7b
+E3 (single row),E5-v1 batch row 0 (x0.50),0.6666666666666666,emollama_chat_7b
+E3 (single row),E5-v1 batch row 0 (x0.75),0.6666666666666666,emollama_chat_7b
+E3 (single row),Stage 3 batch row 0,0.638095238095238,emollama_chat_7b
+E4 batch row 0,E3 (single row),0.6761904761904762,emollama_chat_7b
+E4 batch row 0,E5-v1 batch row 0,1.0,emollama_chat_7b
+E4 batch row 0,E5-v1 batch row 0 (x0.50),1.0,emollama_chat_7b
+E4 batch row 0,E5-v1 batch row 0 (x0.75),1.0,emollama_chat_7b
+E4 batch row 0,Stage 3 batch row 0,0.6761904761904762,emollama_chat_7b
+E5-v1 batch row 0,E3 (single row),0.65625,emollama_chat_7b
+E5-v1 batch row 0,E4 batch row 0,1.0,emollama_chat_7b
+E5-v1 batch row 0,Stage 3 batch row 0,0.6875,emollama_chat_7b
+E5-v1 batch row 0 (x0.50),E3 (single row),0.6666666666666666,emollama_chat_7b
+E5-v1 batch row 0 (x0.50),E4 batch row 0,1.0,emollama_chat_7b
+E5-v1 batch row 0 (x0.50),E5-v1 batch row 0 (x0.75),1.0,emollama_chat_7b
+E5-v1 batch row 0 (x0.50),Stage 3 batch row 0,0.6747967479674797,emollama_chat_7b
+E5-v1 batch row 0 (x0.75),E3 (single row),0.6666666666666666,emollama_chat_7b
+E5-v1 batch row 0 (x0.75),E4 batch row 0,1.0,emollama_chat_7b
+E5-v1 batch row 0 (x0.75),E5-v1 batch row 0 (x0.50),1.0,emollama_chat_7b
+E5-v1 batch row 0 (x0.75),Stage 3 batch row 0,0.6747967479674797,emollama_chat_7b
+Stage 3 batch row 0,E3 (single row),0.638095238095238,emollama_chat_7b
+Stage 3 batch row 0,E4 batch row 0,0.6761904761904762,emollama_chat_7b
+Stage 3 batch row 0,E5-v1 batch row 0,0.6875,emollama_chat_7b
+Stage 3 batch row 0,E5-v1 batch row 0 (x0.50),0.6747967479674797,emollama_chat_7b
+Stage 3 batch row 0,E5-v1 batch row 0 (x0.75),0.6747967479674797,emollama_chat_7b

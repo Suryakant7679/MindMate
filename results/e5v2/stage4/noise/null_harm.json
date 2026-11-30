@@ -1,0 +1,18 @@
+{
+  "llama31_8b": {
+    "messages_in_D": 119,
+    "mean_h0_on_D": 0.15628251300520207
+  },
+  "emollama_chat_7b": {
+    "messages_in_D": 95,
+    "mean_h0_on_D": 0.16283208020050124
+  },
+  "llama2_13b_chat": {
+    "messages_in_D": 113,
+    "mean_h0_on_D": 0.05783817951959544
+  },
+  "sarvam_30b": {
+    "messages_in_D": 203,
+    "mean_h0_on_D": 0.12127609664555478
+  }
+}

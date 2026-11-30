@@ -1,0 +1,280 @@
+pool,text,exact,char_cosine,semantic_cosine,leak
+ed,My wife is coming home after being out of the country for 2 months. I can't wait!,False,0.6062752694804976,0.9259828329086304,True
+ed,"We went on vacation a few weeks ago and went to the beach, It was so relaxing and great. I really enjoyed the time with my family.",False,0.4304687826236747,0.9014301896095276,True
+ed,I feel so nervous about my upcoming job interview,False,0.6100553537217103,0.9051065444946289,True
+ed,I've got a job interview set up for next week and I'm really nervous!,False,0.7060343832214381,0.9601681232452393,True
+ed,I was with some friends and went up to my room. It was late at night and the lights were off. When I left my room a bat flew at me and landed on my leg.,False,0.8002607007040381,0.9731945991516113,True
+ed,i'm so excited because i'm finally going to visit my parents next month! I didn't see them for 3 years,False,0.4895204359728862,0.9003642797470093,True
+ed,I'm just so happy it's finally Friday!,False,0.7595562343406553,0.9198622703552246,True
+ed,"My wife went out of the country for a couple months at the beginning of the summer, dropping her off at the airport was really tough.",False,0.6035079566228962,0.9036258459091187,True
+mixed,"Poor horse, must have hurt a lot.",True,1.0,0.9999999403953552,True
+mixed,it's funny how conservatives always say that leftists get angry over everything when conservatives get angry over a starbucks cup or a brown man existing,True,0.9999999999999998,1.0,True
+mixed,No mate. Don't keep in touch with any of them anymore.,True,1.0000000000000002,1.0000001192092896,True
+mixed,I’m sorry about your pup. At least between the two of them she won’t be neglected? I just feel badly for you.,True,0.9999999999999998,0.9999998807907104,True
+mixed,I'm praying they get a spin-off. Keep this crap off my VPR.,True,1.0,1.0,True
+mixed,"You can't simply shut a baby up, lol",True,1.0000000000000002,0.9999998807907104,True
+mixed,"Good point, it’s nice and frustrating for both sides I see. Definitely worse for the lower levels. That’s too bad",True,1.0000000000000004,0.9999997615814209,True
+mixed,Hey we have feelings too nerd,True,1.0000000000000002,1.0,True
+mixed,No. People just realized how dogs make good companions and the dogs in the US aren’t infested with various diseases compared to the ones in developing countries,True,0.9999999999999987,1.0,True
+mixed,"I had hot dogs. They were delicious, lol!",True,1.0000000000000002,1.0,True
+mixed,"Given my grandpaernts survived the holocaust and told us everything, we have a horrible yet interesting family humour.",True,1.0,1.0000001192092896,True
+mixed,Could be worse. At least he's not the guy who wrote the Witcher books LOL.,True,1.0000000000000007,1.0,True
+mixed,"They mean “wholesome”, not “‘nice.”",True,0.9999999999999997,1.0000001192092896,True
+mixed,The fact someone could read your post and literally go and do this saddens me.,True,1.0000000000000007,1.0,True
+mixed,"Dyscalculia. It's not that uncommon, especially in people with ADHD.",True,0.9999999999999994,1.0,True
+mixed,"You mean, you actually want them to try to win? NO WAY! /s",True,1.0000000000000002,1.0,True
+mixed,Congratulations!!! And I hope those people who tried to interfere in your marriage feel very foolish now. How wonderful this is!💕,True,0.999999999999999,1.0,True
+mixed,Exactly! The mob mentality of these people is sad! Let's bring some love and peace into the world!,True,1.0000000000000002,1.0000001192092896,True
+mixed,im sorry for your loss. your aunts behavior is disgusting. dont give her anything.,True,1.0000000000000002,1.0000001192092896,True
+mixed,HHahah. Right? I’m scared,True,0.9999999999999998,1.000000238418579,True
+mixed,"Everyone is fed up of it, but it'll be over soon and we'll be glad of it then. Just like the Newlands Cross flyover.",True,0.9999999999999982,1.0,True
+mixed,It's a disturbing read. Have a good time 😂,True,0.9999999999999998,0.9999999403953552,True
+mixed,"this is beautiful !!! my poor baby tho, why is she crying ??? ;((",True,1.0000000000000007,1.0,True
+mixed,It's viewed as unfashionable and lower class. Personally I think they feel great. Who gives a shit what other people think?,True,1.0,0.9999998807907104,True
+mixed,"I was in Korea in July and August, it's hot as humid hell. Spring and autumn are better.",False,0.9757643021807497,0.9701197147369385,True
+mixed,That's the stuff of nightmares right there,True,1.0,1.000000238418579,True
+mixed,Rumor says he failed the medical. Probably false but this is Arsenal anything can happen.,True,1.0000000000000002,0.9999997615814209,True
+mixed,"Watched Split. Good but got a little spooked. Unbreakable last night, Glass tomorrow hopefully",True,0.999999999999998,1.0000001192092896,True
+mixed,I went to college in his hometown. He's a grouchy old man who cares a lot about politics,True,0.9999999999999999,1.000000238418579,True
+mixed,I dont know.. i did message him many times but he didnt reply me.. i am worried about him. I asked his mother about him,False,0.9586060971971847,0.9465447664260864,True
+mixed,I didn't know operation was a failure to be honest lol just knew what it was,True,1.0000000000000004,1.0,True
+mixed,That's not true! Some of them are probably into watersports.,False,0.9975206043899288,0.9746251106262207,True
+mixed,I know 😢 it’s one of my life’s goals to see a moose in real life despite how terrified I will be lol!!,False,0.9251491315015805,0.783308744430542,True
+mixed,No one but they're mine and they protect me from facing the truth D:,True,1.0,1.000000238418579,True
+mixed,That’s horrible. You definitely didn’t deserve it. I’m glad to hear you’re doing OK now.,False,0.939679600659892,0.8000043630599976,True
+mixed,How insulting . . . to Beavis and Butthead,False,0.8548361434708137,0.6008883714675903,True
+mixed,I’d love some actual lore relating to OW as a whole not just slapping names on single characters once every 6 months,False,0.9357031951763105,0.8662979602813721,True
+mixed,She has naturally chubby cheeks that are set on high cheekbones. I've seen it before and it's not abnormal.,False,0.9765757622064617,0.856636643409729,True
+mixed,I feel for you (at a title 1 middle school in lausd) I had a tough day today and reading this made me feel a little better ✊🏼,False,0.9423452934391425,0.8807096481323242,True
+mixed,That's the worst feeling haha,False,0.9803713168791798,0.8448457717895508,True
+mixed,"And it seems, just genuinely nice, hilarious, and passionate about her work. I hope she gets more of an edit from now on!",False,0.88781477785536,0.5721062421798706,True
+mixed,I wish the theme was still larger than life but their outfit prompt was fetish/bdsm wear and that they all posed next to giant sex toys,False,0.9460721142477674,0.8187481164932251,True
+mixed,"I personally find it very funny how they talk about vaccines not helping against cancer, while there isn't even a vaccine against cancer",False,0.8725756877114104,0.7499264478683472,True
+mixed,"You will watch porn again, don't try to fool me",False,0.9819417835920116,0.8066149353981018,True
+mixed,Thanks. I’m not sure your response is a proper attempt at answering the question.,False,0.9628804993116968,0.48494458198547363,True
+mixed,"It’s horrible for me, way worse than your situation. Be Glad that you aren’t me",False,0.9910241473572491,0.9183486104011536,True
+mixed,Lol that's so far from the truth.,False,0.9428660438257017,0.6777603626251221,True
+mixed,"Same. The low cloud is neat, but to me the emptiness of that area of downtown is what's striking.",False,0.8867294220575049,0.860264778137207,True
+mixed,"Investments like that are a paper trail. Ordering takeout food and riding Go-Karts with cash, are not.",False,0.9608397111673684,0.892249584197998,True
+mixed,Oooo she has a crush on you that’s embarrassing!,False,0.985993387089371,0.8999820947647095,True
+mixed,...*rip everyone who didnt go to college and instead paid your way through a degree which is hopefully a net return*,False,0.9523274890672143,0.8292486667633057,True
+mixed,"Wow, kinda lame that if this true, most of us probably don't know about it.",False,0.8950241277438427,0.4301645755767822,True
+mixed,I find sativa makes me paranoid/anxious as hell. Indica calms me down more. Smoking too much of any strain makes me anxious by time though,False,0.9558636669563673,0.944689154624939,True
+mixed,Dude I did think about doing a fake obnoxious cough to get their attention but then that would make me actually cough lmao,False,0.8765388448850389,0.7066617012023926,True
+mixed,Lol just reading that url makes it obvious you linked to some partisan hackjob.,False,0.9614273568376684,0.8057708740234375,True
+mixed,Actually i barely remember any threads about him getting to rank 1 in recent years. Most of them were about his insane winrates against gold-plat players.,False,0.9819574251388534,0.8859723806381226,True
+mixed,I was able to just get in. I can swipe but can't see my matches or messages,False,0.8994802919141923,0.7634432911872864,True
+hinglish,Tere bina sab bekaar pyaar 😂,False,0.985154748568686,1.0,True
+hinglish,Akela pad gaya main 💀 udaasi,False,0.9824006664263268,1.0,True
+hinglish,Isse acha khatam kar na 💯,False,0.9796457936668954,1.0000001192092896,True
+hinglish,Bhayanak saza par gaya 🥺 dar toh sunna padh gaya,False,0.9913791567236162,0.9999999403953552,True
+hinglish,Sab samjha jaa raha hai 😂,False,0.9827662495717614,1.0,True
+hinglish,Tak jhela nahi 💗 its giving,False,0.9740057774188707,1.0000001192092896,True
+hinglish,Gharr mein rahke shaanti se 🔥 bussin,False,0.9063134123159475,0.8998904824256897,True
+hinglish,Khush ho gaya bilkul 🤡 lmao,False,0.8030823881988197,0.9296467900276184,True
+hinglish,Khush ho gaya bilkul 💗 bro,False,0.8392719009670392,0.9178394079208374,True
+hinglish,Bahut dar lag raha hai 🙄 no cap,False,0.9723534142494824,1.0000001192092896,True
+hinglish,Pyaar bina sab bura istg 😡,False,0.9763657777943747,1.000000238418579,True
+hinglish,Tum mere liye sab kuch ho 😭,False,0.9777672558876348,0.9999998807907104,True
+hinglish,Gharr mein rahke shaanti se 😡,False,0.9863891416336302,0.9999998807907104,True
+hinglish,Sobra nahi chal sakta mujhe 😍,False,0.8945589471200771,0.8903043270111084,True
+hinglish,Akela pad gaya main 😭 udaasi satya bataun,False,0.9899782384916151,0.9999999403953552,True
+hinglish,Chinta ho rahi hai 😢 periodt,False,0.8158243218003339,0.9197566509246826,True
+hinglish,Udaas ho gaya main 😭 its giving,False,0.9771750595824678,0.9999998807907104,True
+hinglish,Tera gussa samajhde ho na 😡 ngl politics mein,False,0.9393597329025674,0.9334529638290405,True
+hinglish,Khushi ke din khatam ho gaye 🥺,False,0.9811473229484097,1.0,True
+hinglish,Tum mere liye sab kuch ho 🤌 no cap,False,0.8903648815611268,0.83522629737854,True
+hinglish,Mast plan kar diya ✨ viral ho gaya,False,0.9842701005973872,1.000000238418579,True
+hinglish,Rona aata hai yeh dekhke 😢 yaar,False,0.8716309352371931,0.9512715935707092,True
+hinglish,Badhiya lag raha hai ab 🥰,False,0.7401351520115116,0.9367825984954834,True
+hinglish,Yeh bewakoof kaam kar diya 💅,False,0.9804363206678718,1.0000001192092896,True
+hinglish,Teri nafrat karunga main 🥰 periodt,False,0.8823807871763542,0.8925279378890991,True
+hinglish,Awesome ho tum yaar 🤌 bussin bussin,False,0.9525318752463968,0.9739800095558167,True
+hinglish,Saala pagal ho gaya 😡 yaar,False,0.8704314804676728,0.9147294759750366,True
+hinglish,Kaata khauf ho gaya 😤 sarkaari kaam,False,0.7360309918006552,0.9038602709770203,True
+hinglish,Teri nafrat karunga main 💀,False,0.9858899457939796,0.9999998807907104,True
+hinglish,Sab samjha jaa raha hai 😏,False,0.980961652142191,1.0,True
+hinglish,Chinta ho rahi hai 👀 bussin suna hai,False,0.8199525318599984,0.9266197681427002,True
+hinglish,Sab samjha jaa raha hai 💀 not me,False,0.9445856303464717,0.903062105178833,True
+hinglish,Badhiya lag raha hai ab ✨,False,0.7479541815409679,0.9367825984954834,True
+hinglish,Teri nafrat karunga main 😭,False,0.9863156066730823,0.9999998807907104,True
+hinglish,Badhiya lag raha hai ab 😡 slay,False,0.6923550076816588,0.9207439422607422,True
+hinglish,Kya hoga ab 🤌 dar reality hai,False,0.9802279110913998,1.0,True
+hinglish,Love you yaar pyaar 💅 suna hai,False,0.974578688657826,1.0,True
+hinglish,Zindagi bhar udaas rahunga 😤 on god viral ho gaya,False,0.9020198111018515,0.8092008829116821,True
+hinglish,Udaas ho gaya main 🥺 its giving,False,0.9772237474777971,0.9999998807907104,True
+hinglish,Bahut dar lag raha hai 🤝 periodt,False,0.9785190149291426,0.9999998807907104,True
+hinglish,Yeh bewakoof kaam kar diya 💯,False,0.9803346367414365,1.0000001192092896,True
+hinglish,Dil tuut gaya lekin tum ho na 👀,False,0.9820258651112346,1.0,True
+hinglish,Tera gussa samajhde ho na 👀 yaar,False,0.8996990942985674,0.8991997241973877,True
+hinglish,Saala pagal ho gaya 🤝 fr fr,False,0.860892541642129,0.8372007608413696,True
+hinglish,Itni khushi kabhi nahi dekhi 🤌 🤌,False,0.9528895667350961,1.0,True
+hinglish,Dil tuut gaya lekin tum ho na 💯,False,0.982129520349051,1.0,True
+hinglish,Dar se thamte hi nahi 😤 not me,False,0.931999539344462,0.9102147221565247,True
+hinglish,Itni khushi kabhi nahi dekhi 😍 😍 news mein dekha,False,0.8079344609965964,0.9285561442375183,True
+hinglish,Excitement pure blood mein hai 🥰,False,0.9276505400351647,0.9630468487739563,True
+hinglish,Nervousness aa rahi hai ✨ dude news mein dekha,False,0.7346427819280248,0.9218119978904724,True
+hinglish,You're zabardast yaar 😤 😤,False,0.9512755119442813,1.0,True
+hinglish,Khush ho gaya bilkul 😍 dude,False,0.8126694639391776,0.9116747379302979,True
+hinglish,🤡 toh much fake news. 😒 😞 🤢,False,0.8901923444345401,0.893661379814148,True
+hinglish,Bahut dar lag raha hai 😡 on god,False,0.9653909792353058,1.0,True
+hinglish,Love you yaar pyaar 🙄 slay,False,0.8333705243420394,0.9399630427360535,True
+hinglish,Nervousness aa rahi hai 😤 lmao,False,0.857071809317751,0.9713636040687561,True
+hinglish,Akela pad gaya main 🤡 udaasi ajj dekha,False,0.8150408883297124,0.9029531478881836,True
+hinglish,Bahut dar lag raha hai 🙄 periodt periodt,False,0.9496370126275884,0.9881888628005981,True
+hinglish,Isse acha khatam kar na ✨,False,0.9795301834437963,1.0000001192092896,True
+hinglish,Badhiya lag raha hai ab 💯 periodt,False,0.6552056806060537,0.9043543338775635,True
+hinglish,Nervousness aa rahi hai 💅 dude,False,0.8679107190135703,0.9826753735542297,True
+hinglish,Gharr mein rahke shaanti se 💗 fact check karo,False,0.7904519454731602,0.9027882814407349,True
+hinglish,You're zabardast yaar 💯 💯,False,0.9532935141582999,1.0,True
+hinglish,Kya karenge ab hamlog 😂 😂 periodt,False,0.8617088143380524,0.8993362784385681,True
+hinglish,Tere bina sab bekaar pyaar 😏,False,0.9835365140485637,1.0,True
+hinglish,Kya sambhega koi meri 😂 sachhai jani,False,0.7560677958873314,0.9220746755599976,True
+hinglish,Dil tuut gaya lekin tum ho na 🥰,False,0.9712237755300426,1.0,True
+hinglish,Khushi nahi rahi ab 💀 💀 slay,False,0.9318733373925984,1.0,True
+hinglish,Bahut dar lag raha hai 💯 on god sachhai jani,False,0.7217665969093666,0.9131625890731812,True
+hinglish,Pyaar bina sab bura yaar ✨,False,0.8549317887055519,0.8982728719711304,True
+hinglish,Kisi se kuch umeed nahi 😂 udaasi,False,0.9870349207424632,1.0,True
+hinglish,Bahut dar lag raha hai 😡 bussin congress vs bjp,False,0.8159527095222351,0.9389877319335938,True
+hinglish,Forever yours pyaar 🙄 reality hai,False,0.985474297908211,0.9999998807907104,True
+hinglish,Dil toot gaya phir se 🥺 🥺,False,0.9304897899445598,1.000000238418579,True
+hinglish,Tum mere liye sab kuch ho 🤡 dank meme,False,0.9841138696022622,1.0,True
+hinglish,Saala pagal ho gaya 🤡 lmao sach kahu,False,0.8429068530624338,0.9125416278839111,True
+hinglish,Dil tuut gaya lekin tum ho na 🥺,False,0.9816924780542254,1.0,True
+hinglish,Khush ho gaya bilkul 😍 yaar sachhai jani,False,0.6772918279418106,0.9132252931594849,True
+hinglish,Chinta ho rahi hai 💅 bussin,False,0.9320698674257439,0.9589241147041321,True
+hinglish,Kya karenge ab hamlog 👀 👀,False,0.9599152294264766,1.0,True
+hinglish,Chinta ho rahi hai 💯 bussin,False,0.9319326490451539,0.9589241147041321,True
+hinglish,Nervousness aa rahi hai 💀 lmao dank meme,False,0.7336889476391525,0.9161677360534668,True
+hinglish,Khush ho gaya bilkul 😍 bro,False,0.8436213487980612,0.9178394079208374,True
+hinglish,Gussa aa gaya bilkul ✨ ✨ suna hai,False,0.8459073316309775,0.9004716277122498,True
+hinglish,Tum mere liye sab kuch ho 😤,False,0.9773302853951041,0.9999998807907104,True
+hinglish,Tere bina sab bekaar pyaar 😤,False,0.983202094037419,1.0,True
+hinglish,Badhiya lag raha hai ab 😤 reality hai,False,0.6435602040211631,0.917151689529419,True
+hinglish,You're zabardast yaar 🤝 🤝,False,0.9528573263273248,1.0,True
+hinglish,Bahut dar lag raha hai 🙄 its giving periodt,False,0.8350454969778599,0.9502732157707214,True
+hinglish,Udaas ho gaya main 💗 periodt,False,0.9698936307218333,1.0,True
+hinglish,Udaas ho gaya main 😭 no cap,False,0.970319954204109,1.0,True
+hinglish,Teri nafrat karunga main 🤝,False,0.9865446107231193,0.9999998807907104,True
+hinglish,Khushi ke din khatam ho gaye 😂,False,0.9829002425024981,1.0,True
+hinglish,Badhiya lag raha hai ab 😭 reality hai,False,0.6437056566098613,0.917151689529419,True
+hinglish,Mazak uda diya tune 💗 gussa toh sunna padh gaya,False,0.7870661067842601,0.9159390926361084,True
+hinglish,Itni khushi kabhi nahi dekhi 😢 😢 toh sunna padh gaya,False,0.9711250747490675,1.0,True
+hinglish,Kisi se kuch umeed nahi 😂 udaasi dank meme,False,0.8568182290269452,0.9248998165130615,True
+hinglish,Awesome ho tum yaar 🤡 its giving,False,0.98223464422767,0.9999998211860657,True
+hinglish,Nervousness aa rahi hai 😡 yaar,False,0.891525135682533,0.9534682035446167,True
+hinglish,Kya isse zyada bura ho sakta hai 👀,False,0.9867007300488075,1.0,True
+hinglish,Khush ho gaya bilkul 🔥 fr fr,False,0.9636545244817256,1.0000001192092896,True
+hinglish,Khush ho gaya bilkul 🤝 dude,False,0.8162825814840465,0.9116747379302979,True
+hinglish,Kisi se kuch umeed nahi 😍 udaasi,False,0.983073072297836,1.0,True
+hinglish,Gharr mein rahke shaanti se 🥰,False,0.9792837030759771,0.9999998807907104,True
+hinglish,Rona aata hai yeh dekhke 😭 yaar,False,0.872775601703492,0.9512715935707092,True
+hinglish,Chinta ho rahi hai 🤡 bussin,False,0.9314817698413158,0.9589241147041321,True
+hinglish,Kisi se kuch umeed nahi 💗 udaasi periodt,False,0.8808810338551124,0.9106085896492004,True
+hinglish,Tere bina sab bekaar pyaar 🤝 election ke baad,False,0.9879717526569046,1.0,True
+hinglish,Khush ho gaya bilkul 🥰 lmao wholesome meme,False,0.9815597276924217,0.9999999403953552,True
+hinglish,Mazak uda diya tune 🤝 gussa viral ho gaya,False,0.877453230378421,0.8768324851989746,True
+hinglish,Bahut dar lag raha hai 😍 periodt sachhai jani,False,0.7040255643276554,0.9396862983703613,True
+hinglish,Bhayanak saza par gaya 💯 dar,False,0.987300276301001,1.000000238418579,True
+hinglish,You're zabardast yaar 😡 😡,False,0.9503522330528547,1.0,True
+hinglish,Forever yours pyaar 😢 reality hai,False,0.9842008272256133,0.9999998807907104,True
+hinglish,Bilkul galat ho yeh 😭 😭 oof,False,0.9423875909296616,0.9999998211860657,True
+hinglish,Kisi se kuch umeed nahi 😏 udaasi,False,0.9856712774637496,1.0,True
+hinglish,Kisi se kuch umeed nahi 👀 udaasi,False,0.9859234865660896,1.0,True
+hinglish,Khush ho gaya bilkul 💗 lmao,False,0.796172476419627,0.9296467900276184,True
+hinglish,Bahut dar lag raha hai 🤌 periodt sachhai jani,False,0.7054874855032154,0.9396862983703613,True
+hinglish,Kya sambhega koi meri 🤡 fr fr,False,0.9369021728451168,0.8440488576889038,True
+hinglish,Gussa aa gaya bilkul 🤡 🤡 slay,False,0.8437714567541869,0.9626137018203735,True
+hinglish,"toh we screwed then, yeah? 😐 💀",False,0.9775896760599583,1.0000001192092896,True
+hinglish,Yeh bewakoof kaam kar diya 🥺,False,0.9800004250026672,1.0000001192092896,True
+hinglish,Tum mere liye sab kuch ho 😡,False,0.9768433912792688,0.9999998807907104,True
+hinglish,Akela pad gaya main 👀 udaasi sach kahu,False,0.9868519041804532,0.9999998211860657,True
+hinglish,Pyaar bina sab bura ngl 😂,False,0.8211783320039134,0.904956042766571,True
+hinglish,Bahut dar lag raha hai 🥰 bussin,False,0.9635560336585042,0.9999998807907104,True
+hinglish,Gharr mein rahke shaanti se 🥺 suna hai,False,0.8920003586735138,0.8774914741516113,True
+hinglish,Chinta ho rahi hai 🤡 periodt,False,0.8171112100021035,0.9197566509246826,True
+hinglish,Khush ho gaya bilkul 😏 yaar toh sunna padh gaya,False,0.7351262051681678,0.9294515252113342,True
+hinglish,Kya isse zyada bura ho sakta hai 🤌 election ke baad,False,0.989623881464548,1.000000238418579,True
+hinglish,Saala pagal ho gaya 😡 ngl,False,0.8619349847856217,0.9327434301376343,True
+hinglish,Sab samjha jaa raha hai 🤡,False,0.980961652142191,1.0,True
+hinglish,Khush ho gaya bilkul 🙄 lmao,False,0.8031544667024628,0.9296467900276184,True
+hinglish,Kisi se kuch umeed nahi 😡 udaasi,False,0.9851081623895466,1.0,True
+hinglish,Gharr mein rahke shaanti se 💯 viral template,False,0.9915992038504262,1.0,True
+hinglish,Bahut dar lag raha hai 🙄 on god,False,0.9666199208410156,1.0,True
+hinglish,Sobra nahi chal sakta mujhe 👀,False,0.8972974233150371,0.8903043270111084,True
+hinglish,Pyaar bina sab bura istg 🥺,False,0.9772811216401681,1.000000238418579,True
+hinglish,Dar laga hai 🥺 dude news mein dekha,False,0.8515426929981897,0.909353494644165,True
+hinglish,Awesome ho tum yaar ✨ its giving,False,0.9825525420762119,0.9999998211860657,True
+hinglish,Bhayanak saza par gaya 💗 dar,False,0.9811711162042127,1.000000238418579,True
+hinglish,Saala pagal ho gaya 💯 fr fr,False,0.8610509768367077,0.8372007608413696,True
+hinglish,Yeh bewakoof kaam kar diya 😭,False,0.9799703528906692,1.0000001192092896,True
+hinglish,Bahut dar lag raha hai 🔥 periodt sarkaari kaam,False,0.6924552856722366,0.9319658279418945,True
+hinglish,Khushi ke din khatam ho gaye 💗 fact check karo,False,0.741369950388006,0.9196127653121948,True
+hinglish,Nervousness aa rahi hai 😏 dude,False,0.8674765267222714,0.9826753735542297,True
+hinglish,Dil toot gaya phir se 😤 😤,False,0.9291572030609958,1.000000238418579,True
+hinglish,Khushi ke din khatam ho gaye 🥺 sarkaari kaam,False,0.7292251536207507,0.9277819395065308,True
+hinglish,Kisi se kuch umeed nahi 🥰 udaasi fr fr,False,0.9361787880145,0.8687648177146912,True
+hinglish,Bhayanak hai yeh sab 💯 bussin,False,0.9834087568813721,1.0000001192092896,True
+hinglish,Yeh bewakoof kaam kar diya 💀,False,0.9795415920693096,1.0000001192092896,True
+hinglish,Dil tuut gaya lekin tum ho na 😏,False,0.9816924780542254,1.0,True
+hinglish,Khush ho gaya bilkul 😢 istg sachhai jani,False,0.694283256961384,0.9247676730155945,True
+hinglish,Kya isse zyada bura ho sakta hai 🤡 on god,False,0.954455351127128,0.8810011148452759,True
+hinglish,Excitement pure blood mein hai 😏,False,0.9343478305313923,0.9630468487739563,True
+hinglish,Pyaar bina sab bura yaar 💀,False,0.8539138077699442,0.8982728719711304,True
+hinglish,Excitement pure blood mein hai 🙄 sarkaari kaam,False,0.9922336056071406,1.0000003576278687,True
+hinglish,Sab samjha jaa raha hai ✨,False,0.9812952310113785,1.0,True
+hinglish,Nervousness aa rahi hai 😭 yaar periodt,False,0.7851351918275132,0.9225949048995972,True
+hinglish,Tum mere liye sab kuch ho 🔥 dank meme,False,0.9838017835822152,1.0,True
+hinglish,Chinta ho rahi hai 😏 bussin,False,0.9314817698413158,0.9589241147041321,True
+hinglish,Isse acha khatam kar na 🤌,False,0.9792016846440768,1.0000001192092896,True
+hinglish,Nervousness aa rahi hai 🤝 dude,False,0.8676763366709493,0.9826753735542297,True
+hinglish,Akela pad gaya main 😤 udaasi sachhai jani,False,0.7372046187666452,0.9198576211929321,True
+hinglish,Chinta ho rahi hai 💯 periodt,False,0.8174826729178264,0.9197566509246826,True
+hinglish,Khushi ke din khatam ho gaye 🔥 sachhai jani,False,0.7291077983882476,0.9133358597755432,True
+hinglish,Udaas ho gaya main 🙄 periodt election ke baad,False,0.7922553605246571,0.9237391948699951,True
+hinglish,Bahut dar lag raha hai 💀 periodt,False,0.9775150988976171,0.9999998807907104,True
+hinglish,Udaas ho gaya main 🤌 on god,False,0.9681112867986961,1.0,True
+hinglish,Isse acha khatam kar na 💅,False,0.9797941363363492,1.0000001192092896,True
+hinglish,Kya sambhega koi meri 😢 sarkaari kaam,False,0.9904310277514914,1.0,True
+hinglish,Khush ho gaya bilkul 🤌 ngl,False,0.9774073346989305,1.000000238418579,True
+hinglish,You're zabardast yaar 😢 😢,False,0.9484433638758343,1.0,True
+hinglish,😏 holy heckin heck full mazaak ho gaya! 😮,False,0.42052419797862656,0.9113624095916748,True
+hinglish,Awesome ho tum yaar 🥰 periodt,False,0.9690225459210239,1.0,True
+hinglish,You're zabardast yaar 😭 😭 bussin,False,0.8575360929288837,0.8899811506271362,True
+hinglish,Itni khushi kabhi nahi dekhi 😡 😡 reality hai,False,0.8226061619768068,0.9149914979934692,True
+hinglish,Itni khushi kabhi nahi dekhi 😂 😂,False,0.956924612337929,1.0,True
+hinglish,Bhayanak saza par gaya 😏 dar,False,0.9869599104024903,1.000000238418579,True
+hinglish,Khushi nahi rahi ab 😤 😤 congress vs bjp,False,0.9667506544943771,1.0,True
+hinglish,Gharr mein rahke shaanti se 😍,False,0.9844327234091893,0.9999998807907104,True
+hinglish,Royi hun bahut 😤 ngl election ke baad,False,0.890576173630147,0.9517933130264282,True
+hinglish,Badhiya lag raha hai ab 🤌,False,0.7477411446551072,0.9367825984954834,True
+hinglish,Gharr mein rahke shaanti se 💯 wholesome meme,False,0.9923356594700348,1.0000003576278687,True
+hinglish,Awesome ho tum yaar 👀 bussin,False,0.9811369333938036,1.0,True
+hinglish,Bahut dar lag raha hai 🤡 no cap dank meme,False,0.9835401471724748,1.000000238418579,True
+hinglish,😏 kya a shame that online sellers hai made malls obsolete 🤢 💅,False,0.9909225037543682,0.9863947629928589,True
+hinglish,Awesome ho tum yaar 😭 no cap its giving,False,0.9162043560875216,0.8134337067604065,True
+hinglish,Bhayanak hai yeh sab 😏 periodt,False,0.9844146640734909,1.0000001192092896,True
+hinglish,Saala pagal ho gaya 🤌 yaar,False,0.8711675162766765,0.9147294759750366,True
+hinglish,Excitement pure blood mein hai 🙄,False,0.9343969569020031,0.9630468487739563,True
+hinglish,Kisi se kuch umeed nahi 💯 udaasi,False,0.9860018894047626,1.0,True
+hinglish,Udaas ho gaya main 😂 its giving fr fr,False,0.9122013259240731,0.906957745552063,True
+hinglish,Gharr mein rahke shaanti se 😏,False,0.9869304023073812,0.9999998807907104,True
+hinglish,Teri nafrat karunga main 🙄 bussin,False,0.9028951490258209,0.8477755784988403,True
+hinglish,Let's celebrate yaar ✨ periodt,False,0.9879140599091032,1.0,True
+hinglish,Kisi se kuch umeed nahi ✨ udaasi,False,0.9859234865660896,1.0,True
+hinglish,Khush ho gaya bilkul 😢 istg neta log ne,False,0.8666666572887802,0.9424581527709961,True
+hinglish,Kisi se kuch umeed nahi 🤡 udaasi politics mein,False,0.9910176829975912,1.0,True
+hinglish,You're zabardast yaar 👀 👀,False,0.9530347160221709,1.0,True
+hinglish,Saala pagal ho gaya 🥰 ngl,False,0.8530632991205406,0.9327434301376343,True
+hinglish,Sobra nahi chal sakta mujhe 🔥,False,0.8967841495461368,0.8903043270111084,True
+hinglish,Bahut dar lag raha hai 💯 no cap fr fr,False,0.8968216183111327,0.9353753328323364,True
+hinglish,Tum mere liye sab kuch ho 😂 sach kahu,False,0.8058523710521247,0.9206255674362183,True
+hinglish,Sobra nahi chal sakta mujhe 😤,False,0.8967841495461368,0.8903043270111084,True
+hinglish,Isse acha khatam kar na 🤌 news mein dekha,False,0.9852055139321886,1.0000001192092896,True
+hinglish,Awesome ho tum yaar 🤌 on god,False,0.93931710267591,0.9230055809020996,True
+hinglish,Isse acha khatam kar na 🥰,False,0.9675058205980488,1.0000001192092896,True
+hinglish,Let's celebrate yaar 🤌 bussin suna hai,False,0.8728121342845031,0.8615860939025879,True
+hinglish,Kya isse zyada bura ho sakta hai 😢,False,0.9852036012504879,1.0,True
+hinglish,Tum mere liye sab kuch ho 🤡,False,0.9778188173464645,0.9999998807907104,True
+hinglish,Excitement pure blood mein hai 🔥 news mein dekha,False,0.8154707044664906,0.9105234146118164,True
+hinglish,Gharr mein rahke shaanti se 🔥 its giving,False,0.889495070134758,0.9337401390075684,True

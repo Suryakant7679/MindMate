@@ -1,0 +1,43 @@
+{
+  "models": {
+    "sarvam_30b__t24_x1.0__R0.pkl": {
+      "sha256": "64e4c0758b3cbd7d09b889f2d81e483928c3e681891f7980d101a078d077b94a",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english"
+      ],
+      "family": [
+        "t24_x1.0"
+      ]
+    },
+    "sarvam_30b__t24_x1.0__R1.pkl": {
+      "sha256": "4f77916f8cc2fc6e36b3d7c2a92e91ea045de5802618730fcc28fc1468d04990",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english"
+      ],
+      "family": [
+        "t24_x0.5",
+        "t24_x0.75",
+        "t24_x1.0",
+        "t24_x1.25"
+      ]
+    },
+    "sarvam_30b__t24_x1.0__R2.pkl": {
+      "sha256": "5cb9ab645c69a1f91dc4d6d2e826b52e347aa1d652297cdd97ace6b94ae1c98b",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english"
+      ],
+      "family": [
+        "t24_x0.5",
+        "t24_x0.75",
+        "t24_x1.0",
+        "t24_x1.25"
+      ]
+    }
+  },
+  "fitted_at": "2026-11-30T12:42:52",
+  "source": "sarvam_temporal",
+  "note": "fitted on development messages only; frozen before any confirmation run"
+}

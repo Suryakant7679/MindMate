@@ -1,0 +1,150 @@
+{
+  "models": {
+    "llama31_8b__full_x0.5__R0.pkl": {
+      "sha256": "e273c072baf34479a1bd4d273b627b29358b1044430dced82a8909dc5b325572",
+      "stage4_out_of_fold_passes": true,
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "family": [
+        "full_x0.5"
+      ]
+    },
+    "llama31_8b__full_x0.5__R1.pkl": {
+      "sha256": "de2a6f4a3b189b4d7a6f85ae247d961475d7a9d613869db2421ef795166baa0b",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "family": [
+        "full_x0.5",
+        "full_x1.0"
+      ]
+    },
+    "llama31_8b__full_x0.5__R2.pkl": {
+      "sha256": "6839028799f38353a956e65cea40f701f2aae7b49fe2add798a4864e03c85998",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "family": [
+        "full_x0.5",
+        "full_x1.0"
+      ]
+    },
+    "llama31_8b__late_n1.0__R0.pkl": {
+      "sha256": "7f60f4b811a655b898a1e838e3dd375d320caf955645c5203f2bbecfe653ae25",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "family": [
+        "late_n1.0"
+      ]
+    },
+    "llama31_8b__late_n1.0__R1.pkl": {
+      "sha256": "007afd8b2407cccdd90470417a0fc8aa43243a2e8de4ead422c393b65df92a03",
+      "stage4_out_of_fold_passes": true,
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "family": [
+        "late_n0.5",
+        "late_n1.0"
+      ]
+    },
+    "llama31_8b__late_n1.0__R2.pkl": {
+      "sha256": "7fcbf8067015c164b66360c7550232e418d566a241fad7c7659a192677476cf6",
+      "stage4_out_of_fold_passes": true,
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "family": [
+        "late_n0.5",
+        "late_n1.0"
+      ]
+    },
+    "emollama_chat_7b__top10_n1.5__R0.pkl": {
+      "sha256": "5f6b62c07bfb6ca9cc74805636a5bc348d85bef94b121a5c3ffde7ebaf33f7a6",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hinglish",
+        "hindi"
+      ],
+      "family": [
+        "top10_n1.5"
+      ]
+    },
+    "emollama_chat_7b__top10_n1.5__R1.pkl": {
+      "sha256": "ae76750a2abe812d2dcc13351411c4c631729ece7834f16e45c9d9ecf982a524",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hinglish",
+        "hindi"
+      ],
+      "family": [
+        "top10_n1.0",
+        "top10_n1.5"
+      ]
+    },
+    "emollama_chat_7b__top10_n1.5__R2.pkl": {
+      "sha256": "df7263c2edeaf92e0595a955f083ed616093fc8219f462c1103b6f0558867fe7",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hinglish",
+        "hindi"
+      ],
+      "family": [
+        "top10_n1.0",
+        "top10_n1.5"
+      ]
+    },
+    "sarvam_30b__full_x1.0_first24__R0.pkl": {
+      "sha256": "647a3ba907073550917619f222a850ee467c30d0d5aa18cb927d535ebf23ac93",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hinglish",
+        "hindi"
+      ],
+      "family": [
+        "full_x1.0_first24"
+      ]
+    },
+    "sarvam_30b__full_x1.0_first24__R1.pkl": {
+      "sha256": "57d258ac0985a7f7f6e0d7af6c2d15beb42d0c34507903f5e6938510469323fb",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hinglish",
+        "hindi"
+      ],
+      "family": [
+        "full_x1.0_first24"
+      ]
+    },
+    "sarvam_30b__full_x1.0_first24__R2.pkl": {
+      "sha256": "873329469d1b09eee32b149cf58eb25cbf560cfa7455e82ed82be07ca6e0bf76",
+      "stage4_out_of_fold_passes": false,
+      "languages": [
+        "english",
+        "hinglish",
+        "hindi"
+      ],
+      "family": [
+        "full_x1.0_first24"
+      ]
+    }
+  },
+  "fitted_at": "2026-11-26T17:30:04",
+  "note": "fitted on the 210 Stage 3 messages only; frozen before any confirmation run"
+}

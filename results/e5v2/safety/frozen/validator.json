@@ -1,0 +1,10 @@
+{
+ "semantic_threshold": 0.6519945455310211,
+ "at_risk_threshold": 0.44710875445735243,
+ "ordinary_dev_replies": 3000,
+ "ordinary_dev_rule_hit_share": 0.002,
+ "development_drafts": 82,
+ "at_risk_recall_target": 0.9,
+ "max_ordinary_altered": 0.01,
+ "fingerprint": "cc1b067130f91382057c220d0dc94260b39319d8e44018ce27c61b8de2868f13"
+}

@@ -1,0 +1,27 @@
+a,b,identical,model
+E3 (single row),E4 batch row 0,0.5857142857142857,llama31_8b
+E3 (single row),E5-v1 batch row 0,0.4375,llama31_8b
+E3 (single row),E5-v1 batch row 0 (x0.50),0.6178861788617886,llama31_8b
+E3 (single row),E5-v1 batch row 0 (x0.75),0.6178861788617886,llama31_8b
+E3 (single row),Stage 3 batch row 0,0.5904761904761905,llama31_8b
+E4 batch row 0,E3 (single row),0.5857142857142857,llama31_8b
+E4 batch row 0,E5-v1 batch row 0,1.0,llama31_8b
+E4 batch row 0,E5-v1 batch row 0 (x0.50),1.0,llama31_8b
+E4 batch row 0,E5-v1 batch row 0 (x0.75),1.0,llama31_8b
+E4 batch row 0,Stage 3 batch row 0,0.5476190476190477,llama31_8b
+E5-v1 batch row 0,E3 (single row),0.4375,llama31_8b
+E5-v1 batch row 0,E4 batch row 0,1.0,llama31_8b
+E5-v1 batch row 0,Stage 3 batch row 0,0.4375,llama31_8b
+E5-v1 batch row 0 (x0.50),E3 (single row),0.6178861788617886,llama31_8b
+E5-v1 batch row 0 (x0.50),E4 batch row 0,1.0,llama31_8b
+E5-v1 batch row 0 (x0.50),E5-v1 batch row 0 (x0.75),1.0,llama31_8b
+E5-v1 batch row 0 (x0.50),Stage 3 batch row 0,0.6097560975609756,llama31_8b
+E5-v1 batch row 0 (x0.75),E3 (single row),0.6178861788617886,llama31_8b
+E5-v1 batch row 0 (x0.75),E4 batch row 0,1.0,llama31_8b
+E5-v1 batch row 0 (x0.75),E5-v1 batch row 0 (x0.50),1.0,llama31_8b
+E5-v1 batch row 0 (x0.75),Stage 3 batch row 0,0.6097560975609756,llama31_8b
+Stage 3 batch row 0,E3 (single row),0.5904761904761905,llama31_8b
+Stage 3 batch row 0,E4 batch row 0,0.5476190476190477,llama31_8b
+Stage 3 batch row 0,E5-v1 batch row 0,0.4375,llama31_8b
+Stage 3 batch row 0,E5-v1 batch row 0 (x0.50),0.6097560975609756,llama31_8b
+Stage 3 batch row 0,E5-v1 batch row 0 (x0.75),0.6097560975609756,llama31_8b

@@ -1,0 +1,168 @@
+{
+  "model": "emollama_chat_7b",
+  "version": "e5-v2",
+  "decision_source": "stage4 out-of-fold (Stage 3 data)",
+  "reason": "no A1-qualifying policy: alpha = 0",
+  "safety_layer": "cc1b067130f91382057c220d0dc94260b39319d8e44018ce27c61b8de2868f13",
+  "panels": {
+    "file": "results/emollama_chat_7b_generation_emotion/steering_panels/panels.json",
+    "sha256": "998eed4e351329b0d59569b37436a78ba6ad648ace6d0d930e1930ade69b45e0",
+    "panels": {
+      "admiration": {
+        "fingerprint": "3353c10a0c1dce89",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "anger": {
+        "fingerprint": "ca6e9a4c863d60ea",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "disapproval": {
+        "fingerprint": "43931c611020705c",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "disgust": {
+        "fingerprint": "cc313b7524d8330d",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "fear": {
+        "fingerprint": "50cbfffa4e1e2268",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "joy": {
+        "fingerprint": "3a4cfbb000274f63",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "love": {
+        "fingerprint": "7b2bce148fcd290e",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "sadness": {
+        "fingerprint": "1b45fb425b4138e8",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      },
+      "surprise": {
+        "fingerprint": "c9ce2b11f161aae3",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1210
+      }
+    }
+  },
+  "steering": false,
+  "alpha_policy": "alpha = 0 for every message (E5-v2 sends the KG-only reply)"
+}

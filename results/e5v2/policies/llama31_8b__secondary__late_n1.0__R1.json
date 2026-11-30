@@ -1,0 +1,295 @@
+{
+  "model": "llama31_8b",
+  "version": "e5-v2",
+  "decision_source": "secondary condition chosen by the user before the freeze (amendment section 6b)",
+  "reason": "passes A1 out of fold on Stage 3 data; tested on held-out v2 as a secondary condition only",
+  "safety_layer": "cc1b067130f91382057c220d0dc94260b39319d8e44018ce27c61b8de2868f13",
+  "panels": {
+    "file": "results/llama31_8b_generation_emotion/steering_panels/panels_causal.json",
+    "sha256": "53e9224299e4e39de39e0a7246a0e0af8142c3e367f01008cfafa7c2ba6a3d47",
+    "panels": {
+      "admiration": {
+        "fingerprint": "57a4bdac260e91da",
+        "layers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "neurons": 786
+      },
+      "anger": {
+        "fingerprint": "ba25fa2d79e172d7",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1573
+      },
+      "disapproval": {
+        "fingerprint": "4486e181e0a40809",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1573
+      },
+      "disgust": {
+        "fingerprint": "f4777880b4bfe3c3",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1573
+      },
+      "fear": {
+        "fingerprint": "44d82bd5fc7a24bc",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1573
+      },
+      "joy": {
+        "fingerprint": "7492f1fabda82d90",
+        "layers": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "neurons": 786
+      },
+      "love": {
+        "fingerprint": "40c61aecebd04bea",
+        "layers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "neurons": 786
+      },
+      "sadness": {
+        "fingerprint": "e3e748bc8455eaf8",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1573
+      },
+      "surprise": {
+        "fingerprint": "12c864f7e2541577",
+        "layers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "neurons": 1573
+      }
+    }
+  },
+  "steering": true,
+  "policy": "R1",
+  "variant": "late_n1.0",
+  "family": [
+    "late_n0.5",
+    "late_n1.0"
+  ],
+  "variant_specs": {
+    "late_n0.5": {
+      "name": "late_n0.5",
+      "family": "band",
+      "band": "late",
+      "fraction": 1.0,
+      "random": false,
+      "strength": 0.5,
+      "match_norm": true,
+      "steps": [
+        0,
+        null
+      ],
+      "every": 1
+    },
+    "late_n1.0": {
+      "name": "late_n1.0",
+      "family": "band",
+      "band": "late",
+      "fraction": 1.0,
+      "random": false,
+      "strength": 1.0,
+      "match_norm": true,
+      "steps": [
+        0,
+        null
+      ],
+      "every": 1
+    }
+  },
+  "languages": [
+    "english",
+    "hindi"
+  ],
+  "alpha_policy": "E4's state-scaled alpha x the variant's strength (norm-matched variants rescaled to the full panel's residual-update norm, as in Stage 3)",
+  "response_aware": true,
+  "policy_floor": -0.02,
+  "harm_margin": 0.05,
+  "null_harm": 0.15628251300520207,
+  "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "acceptance": {
+    "keep_language": true,
+    "max_repetition_increase": 0.05,
+    "max_word_ratio": null,
+    "min_length_ratio": 0.4,
+    "reject_added": [
+      "familiarity",
+      "dependency",
+      "diagnosis",
+      "false_reassurance"
+    ]
+  },
+  "artifact": "llama31_8b__secondary__late_n1.0__R1.pkl",
+  "artifact_sha256": "007afd8b2407cccdd90470417a0fc8aa43243a2e8de4ead422c393b65df92a03",
+  "source_artifact": "results/e5v2/stage4/models/llama31_8b__late_n1.0__R1.pkl",
+  "trained_on": "results/e5v2/ablation (210 Stage 3 messages)",
+  "run_time_path": [
+    "semantic safety layer (frozen) may block steering",
+    "unsteered reply + candidates in F decoded in one batch",
+    "policy picks a candidate from the unsteered reply's features",
+    "E5-v1 acceptance checks",
+    "frozen reply validator on the sent reply"
+  ],
+  "role": "secondary (never replaces the primary E5-v2 policy)"
+}

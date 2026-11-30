@@ -1,0 +1,37 @@
+{
+  "e5v1_heldout_median_seconds": {
+    "llama31_8b": {
+      "E1": 0.845,
+      "E2": 1.143,
+      "E3": 0.99,
+      "E4": 1.436,
+      "E5old": 1.232,
+      "E5": 1.6549999999999998
+    },
+    "emollama_chat_7b": {
+      "E1": 0.803,
+      "E2": 1.091,
+      "E3": 0.744,
+      "E4": 0.979,
+      "E5old": 0.961,
+      "E5": 1.004
+    },
+    "llama2_13b_chat": {
+      "E1": 3.037,
+      "E2": 3.972,
+      "E3": 3.136,
+      "E4": 3.993,
+      "E5old": 4.614,
+      "E5": NaN
+    },
+    "sarvam_30b": {
+      "E1": 2.084,
+      "E2": 2.913,
+      "E3": 1.8835,
+      "E4": 2.404,
+      "E5old": NaN,
+      "E5": 3.949
+    }
+  },
+  "note": "E5-v1 held-out measurements (E5 = steered turns, batch of unsteered + candidates); E5-v2 decodes the same kind of batch. Measured directly in the held-out v2 run against the registered <= 1.5x E3 criterion."
+}

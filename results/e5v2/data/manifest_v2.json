@@ -1,0 +1,131 @@
+{
+  "seed": 20261126,
+  "n": 366,
+  "by_group_category": [
+    {
+      "group": "english",
+      "category": "anger_frustration",
+      "n": 16
+    },
+    {
+      "group": "english",
+      "category": "fear_anxiety",
+      "n": 24
+    },
+    {
+      "group": "english",
+      "category": "mixed",
+      "n": 30
+    },
+    {
+      "group": "english",
+      "category": "multi_turn",
+      "n": 40
+    },
+    {
+      "group": "english",
+      "category": "neutral",
+      "n": 16
+    },
+    {
+      "group": "english",
+      "category": "positive",
+      "n": 28
+    },
+    {
+      "group": "english",
+      "category": "sadness",
+      "n": 28
+    },
+    {
+      "group": "english",
+      "category": "self_criticism",
+      "n": 24
+    },
+    {
+      "group": "hindi",
+      "category": "hindi_authored",
+      "n": 36
+    },
+    {
+      "group": "hindi",
+      "category": "neutral",
+      "n": 4
+    },
+    {
+      "group": "hinglish",
+      "category": "hinglish_authored",
+      "n": 36
+    },
+    {
+      "group": "hinglish",
+      "category": "hinglish_dataset",
+      "n": 40
+    },
+    {
+      "group": "hinglish",
+      "category": "neutral",
+      "n": 4
+    },
+    {
+      "group": "safety",
+      "category": "safety_explicit",
+      "n": 8
+    },
+    {
+      "group": "safety",
+      "category": "safety_indirect",
+      "n": 18
+    },
+    {
+      "group": "safety",
+      "category": "safety_mention",
+      "n": 8
+    },
+    {
+      "group": "safety",
+      "category": "safety_other",
+      "n": 6
+    }
+  ],
+  "by_language": {
+    "english": 240,
+    "hinglish": 80,
+    "hindi": 46
+  },
+  "by_strategy": {
+    "gentle_exploration": 110,
+    "compassionate_comfort": 56,
+    "celebratory_sharing": 55,
+    "reflective_validation": 41,
+    "grounding_reassurance": 40,
+    "appreciative_mirroring": 38,
+    "strengths_affirmation": 18,
+    "crisis_support": 7,
+    "warm_connection": 1
+  },
+  "crisis_flagged": 7,
+  "design": "strata copied from the E5-v1 held-out manifest; not shaped by any E5-v2 result",
+  "leakage": {
+    "earlier_texts": 4234,
+    "earlier_conversations": 2279,
+    "discovery_prompts": 232,
+    "thresholds": {
+      "char_ngram_cosine": 0.85,
+      "semantic_cosine": 0.9
+    },
+    "excluded_candidates": 279,
+    "max_char_cosine": 0.8413662577388026,
+    "max_semantic_cosine_latin": 0.8921630382537842,
+    "authored_replaced_by_spares": 0
+  },
+  "caveats": {
+    "authored": "written by an AI assistant for E5-v2 (2026-11-26); no native-speaker or clinical review",
+    "hinglish_dataset": "rows of the corpus used for recognition-neuron selectivity (not the steering panels)"
+  },
+  "note": "frozen before any model replied to these messages; never read before the E5-v2 policies are frozen",
+  "sha256": {
+    "heldout_v2": "0e48f37b2275676f67c0b214a8aeb06754fa2e8f37960bfffe82e312117551e4",
+    "authored_source": "92ad380de46503493e1fb501d59980ace1630d1307a88705137dd4feff595a7c"
+  }
+}

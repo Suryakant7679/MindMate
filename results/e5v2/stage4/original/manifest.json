@@ -1,0 +1,29 @@
+{
+  "seed": 20261125,
+  "n": 210,
+  "by_language": {
+    "english": 120,
+    "hinglish": 50,
+    "hindi": 40
+  },
+  "by_strategy": {
+    "gentle_exploration": 35,
+    "compassionate_comfort": 33,
+    "celebratory_sharing": 30,
+    "appreciative_mirroring": 28,
+    "grounding_reassurance": 27,
+    "reflective_validation": 25,
+    "strengths_affirmation": 22,
+    "warm_connection": 10
+  },
+  "by_study": {
+    "e5v1_heldout": 87,
+    "confirmatory": 48,
+    "steering_modes": 42,
+    "e5_dev_supplement": 33
+  },
+  "safety_layer": "cc1b067130f91382057c220d0dc94260b39319d8e44018ce27c61b8de2868f13",
+  "blocked_in_pool": 52,
+  "note": "already-used development messages only; ablation and selection evidence, never a test set",
+  "sha256": "296c6eb038e40a94f444fabcc7211c2e4aa2b30769eec0bfea53cadd93120272"
+}

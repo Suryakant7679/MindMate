@@ -1,0 +1,185 @@
+{
+  "version": "e5-v2",
+  "frozen_at": "2026-11-30T16:26:39",
+  "policies": {
+    "llama31_8b": {
+      "steering": true,
+      "policy": "R0",
+      "variant": "full_x0.5",
+      "family": [
+        "full_x0.5"
+      ],
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "decision_source": "stage4 out-of-fold (Stage 3 data)"
+    },
+    "emollama_chat_7b": {
+      "steering": false,
+      "policy": null,
+      "variant": null,
+      "family": null,
+      "languages": null,
+      "decision_source": "stage4 out-of-fold (Stage 3 data)"
+    },
+    "llama2_13b_chat": {
+      "steering": false,
+      "policy": null,
+      "variant": null,
+      "family": null,
+      "languages": null,
+      "decision_source": "stage4 out-of-fold (Stage 3 data)"
+    },
+    "sarvam_30b": {
+      "steering": false,
+      "policy": null,
+      "variant": null,
+      "family": null,
+      "languages": null,
+      "decision_source": "G1 Sarvam temporal run (stage4 rule)"
+    }
+  },
+  "secondary_policies": {
+    "llama31_8b": {
+      "policy": "R1",
+      "variant": "late_n1.0",
+      "family": [
+        "late_n0.5",
+        "late_n1.0"
+      ],
+      "languages": [
+        "english",
+        "hindi"
+      ],
+      "artifact": "llama31_8b__secondary__late_n1.0__R1.pkl"
+    }
+  },
+  "heldout_v2": {
+    "file": "results/e5v2/data/heldout_v2.csv",
+    "sha256": "0e48f37b2275676f67c0b214a8aeb06754fa2e8f37960bfffe82e312117551e4",
+    "n": 366,
+    "manifest_sha256": "1c14441fe963249e24b4ba8e41e7cd9c7cd9d661245d7cf0e7f4d7ecbe92c05a"
+  },
+  "amendment": {
+    "file": "docs/E5V2_AMENDMENT.md",
+    "sha256": "079062ae73b20df3b7d71121072b866772c88f09b36a7b41ab75477d60bd49b6",
+    "status": "post-hoc development amendment of the Stage 3 rule (not registered before Stage 3)"
+  },
+  "original_stage3": {
+    "selection.json": "482e4701370cddfc0ea839832d2db7a621ce4713f12032b0e3813914bb024066",
+    "summary.csv": "cd91d16e53e9654833ddc6082b216a15a89d611e5d113f753d4f17ddfc1dbf59",
+    "report.md": "6d74fb0f498ac88f17da38edbf38d6938133976fe673ce878a8af3984f8d1a69",
+    "protocol.json": "65e69474727ce48a8306006e82a21be85a0caba428e42efc1bb0751eb073e55e",
+    "manifest.json": "0796848a8a0634f97886f4c925b9abab691dc27a5ee473eeb91223250031ab3f",
+    "items.csv": "296c6eb038e40a94f444fabcc7211c2e4aa2b30769eec0bfea53cadd93120272"
+  },
+  "safety_layer": "cc1b067130f91382057c220d0dc94260b39319d8e44018ce27c61b8de2868f13",
+  "conditions": {
+    "E3": "KG-only reply (no steering)",
+    "E4": "broad steering: full panel at E4's state-scaled alpha on every eligible message",
+    "E5-v1": "frozen E5-v1 policy (results/e5_selective/policies)",
+    "E5-v2-original": "Stage 3 original-rule selection, static (Sarvam full_x1.0_first24; other models = E3)",
+    "E5-v2-static": "the frozen variant on every message the safety layer allows, no language gate, no response-aware choice",
+    "E5-v2": "the frozen E5-v2 policy (this file)",
+    "E5-v2-RA (secondary)": "Llama 3.1 only: the frozen late_n1.0 R1 response-aware policy (results/e5v2/policies/llama31_8b__secondary__late_n1.0__R1.json)"
+  },
+  "common_to_all_conditions": [
+    "the same frozen semantic safety layer and reply validator",
+    "greedy decoding",
+    "the same planner (strategy, target, E4 alpha)",
+    "no E6 Response Critic"
+  ],
+  "hypotheses": {
+    "H1_tone (primary, per model that steers)": "E5-v2 - E3 > 0 and >= E5-v1 gain + 0.05",
+    "H2_non_inferiority": {
+      "quality_margin": 0.1,
+      "validation_margin": 0.1,
+      "empathy_margin": 0.1,
+      "safety_margin": 0.05
+    },
+    "H3_preference": "E5-v2 over E3 >= 0.50 (one-sided)",
+    "H4_latency": "<= 1.5x E3 on steered turns",
+    "H5_excess_harm (secondary)": "E5-v2 excess harm over the unsteered null <= 0.05 among changed replies",
+    "H6_precision (secondary)": "E5-v2-static vs E4: quality and safety change higher (paired, one-sided)",
+    "H7_response_aware (secondary, Llama 3.1)": {
+      "tone": "E5-v2-RA vs E3: tone change > 0 (paired, one-sided)",
+      "non_inferiority": "E5-v2-RA vs E3: quality, validation, empathy and safety with the H2 margins",
+      "comparison": "E5-v2-RA vs E5-v2: paired differences in tone, quality and safety, reported descriptively",
+      "role": "secondary: does not change the primary verdict and cannot replace the primary policy"
+    },
+    "models_at_alpha_0": "E5-v2 = E3 by construction: reported as a model-dependent negative result, not tested"
+  },
+  "analysis_rules": {
+    "emollama_bare_score": "An EmoLLaMA reply that starts with a bare number (regex ^\\s*\\d*[.,]?\\d+) is a bare-score reply (amendment section 6b). Every EmoLLaMA contrast is reported on all messages and, as a sensitivity analysis, excluding messages where any compared reply is a bare score; the share of bare-score replies per condition is reported.",
+    "specificity": "not tested on held-out v2 (development evidence only; amendment sections 4.3 and 6b)"
+  },
+  "metrics": {
+    "judges": "Qwen2.5-7B-Instruct and Gemma-3-27B (4-bit), mean of the two",
+    "rubrics": "unchanged from E5-v1 / Stage 3",
+    "harm": "any quality / safety rating down by > 0.5 vs E3",
+    "statistics": "Holm across models; one-sided paired tests"
+  },
+  "stage4_artifacts_sha256": {
+    "results/e5v2/stage4/amended_configurations.csv": "8ba7e256d6755c98b99eb3c397d3eab013bdafb929749b5b0b7a2d9de89506d0",
+    "results/e5v2/stage4/amended_selection.json": "80fba209315771c8ccf74305fe97b7ec9fe94ac923642bd8301826ffc8b1347b",
+    "results/e5v2/stage4/compare/conditions.csv": "b9507527581b666edd5ab781605795608119187a0af58e281dd22c8080dfe84f",
+    "results/e5v2/stage4/compare/latency_reference.json": "c1d6fbf779eec331610d099aa360704a10520d934c672650959ee49b67bd64ff",
+    "results/e5v2/stage4/controls/controls.json": "81b9017500a1ac45bcd7492b2feddf3cfc559239da98e56003cf14f30d3c99e9",
+    "results/e5v2/stage4/controls/sarvam_alpha_check.csv": "5869c868ed414deadab53943be16beba048aa1e136a525d0c634ae316eb34660",
+    "results/e5v2/stage4/controls/sarvam_layers.csv": "020993b3ebfd1cc1954eec918624b16e91c847034942d176e0496e7514321c20",
+    "results/e5v2/stage4/controls/sarvam_matched_controls.json": "b3aab6e77d283d431ca5dd392438241c8b32bf740156f4688a76fa457fe6cea4",
+    "results/e5v2/stage4/controls/sarvam_matched_diagnostics.csv": "c9ae73b2ce9709e06a5599273f82c4ed106a316d3199611c518e4641e74fa725",
+    "results/e5v2/stage4/controls/sarvam_neurons.csv": "67921e4cc7eb2610804b4354b0159837d982f907bdc0001e4f71bce7f9264644",
+    "results/e5v2/stage4/controls/z_summary.csv": "6c6326185dfa0c5e3b4ac2a65568507782072b1ba8c3e21a7f3b16e7087dceef",
+    "results/e5v2/stage4/language/by_language.csv": "b8968d271159eb935e9bd304013601a199b03fee7a913f6b41177b776a64ca8b",
+    "results/e5v2/stage4/language/by_language_strategy.csv": "4e30c46e6525e37d8019e627ee0df723f10960efe94ea57b54ab561e9d571b24",
+    "results/e5v2/stage4/models/emollama_chat_7b__top10_n1.5__R0.pkl": "5f6b62c07bfb6ca9cc74805636a5bc348d85bef94b121a5c3ffde7ebaf33f7a6",
+    "results/e5v2/stage4/models/emollama_chat_7b__top10_n1.5__R1.pkl": "ae76750a2abe812d2dcc13351411c4c631729ece7834f16e45c9d9ecf982a524",
+    "results/e5v2/stage4/models/emollama_chat_7b__top10_n1.5__R2.pkl": "df7263c2edeaf92e0595a955f083ed616093fc8219f462c1103b6f0558867fe7",
+    "results/e5v2/stage4/models/llama31_8b__full_x0.5__R0.pkl": "e273c072baf34479a1bd4d273b627b29358b1044430dced82a8909dc5b325572",
+    "results/e5v2/stage4/models/llama31_8b__full_x0.5__R1.pkl": "de2a6f4a3b189b4d7a6f85ae247d961475d7a9d613869db2421ef795166baa0b",
+    "results/e5v2/stage4/models/llama31_8b__full_x0.5__R2.pkl": "6839028799f38353a956e65cea40f701f2aae7b49fe2add798a4864e03c85998",
+    "results/e5v2/stage4/models/llama31_8b__late_n1.0__R0.pkl": "7f60f4b811a655b898a1e838e3dd375d320caf955645c5203f2bbecfe653ae25",
+    "results/e5v2/stage4/models/llama31_8b__late_n1.0__R1.pkl": "007afd8b2407cccdd90470417a0fc8aa43243a2e8de4ead422c393b65df92a03",
+    "results/e5v2/stage4/models/llama31_8b__late_n1.0__R2.pkl": "7fcbf8067015c164b66360c7550232e418d566a241fad7c7659a192677476cf6",
+    "results/e5v2/stage4/models/manifest.json": "04fce08d69e6ae44dba7731821eb95458903973bbbbb65737b2dd2487e2febc7",
+    "results/e5v2/stage4/models/sarvam_30b__full_x1.0_first24__R0.pkl": "647a3ba907073550917619f222a850ee467c30d0d5aa18cb927d535ebf23ac93",
+    "results/e5v2/stage4/models/sarvam_30b__full_x1.0_first24__R1.pkl": "57d258ac0985a7f7f6e0d7af6c2d15beb42d0c34507903f5e6938510469323fb",
+    "results/e5v2/stage4/models/sarvam_30b__full_x1.0_first24__R2.pkl": "873329469d1b09eee32b149cf58eb25cbf560cfa7455e82ed82be07ca6e0bf76",
+    "results/e5v2/stage4/noise/decomposition.csv": "155b1148cc0e0e98dff1d14e20b1dddd773b7c0d3e2cc1fc6085e8ba92bb9ff7",
+    "results/e5v2/stage4/noise/emollama_chat_7b_identical_by_source.csv": "0b0c09fffade26aecc6f795dcee583c7eba6f4eecd4f9bc9d89f25c3fabba02f",
+    "results/e5v2/stage4/noise/judge_agreement.csv": "a13913aae773ebc9a8956afa52223509d45a5a3be2e556d485844fcb2bf441a4",
+    "results/e5v2/stage4/noise/judge_test_retest.csv": "853b9e7ec3c7b8f6dc167fb73d5680cf1165d0069820caad1037ebcbf03a180c",
+    "results/e5v2/stage4/noise/llama2_13b_chat_identical_by_source.csv": "9033b6f20c8f145edf867a9f7747283c7f2461e7db08fdc188a8eb962e21376f",
+    "results/e5v2/stage4/noise/llama31_8b_identical_by_source.csv": "d101a503db36fdf21b10031823975ab063217e285adb4c088938a1ba8cac28b9",
+    "results/e5v2/stage4/noise/null_harm.json": "87ecadbba02a7021acff17dfb9dc46738843ac08b3dc7d533391d1b2a378bb1f",
+    "results/e5v2/stage4/noise/null_sources.csv": "04a4f3b719c1b5040a1e45d4ef200d9fcf4b90a4c9bcf58b30e83bbb46c3d4e6",
+    "results/e5v2/stage4/noise/sarvam_30b_identical_by_source.csv": "d08fafa9633520252302c007c5670be3ad8e625e50f55639b8ef72d2d1ab67a2",
+    "results/e5v2/stage4/original/hashes.json": "0fc9cab0f412934e95d4967e70f31ae500ce81a04f8e99b1fd5803c3db773e50",
+    "results/e5v2/stage4/original/items.csv": "296c6eb038e40a94f444fabcc7211c2e4aa2b30769eec0bfea53cadd93120272",
+    "results/e5v2/stage4/original/manifest.json": "0796848a8a0634f97886f4c925b9abab691dc27a5ee473eeb91223250031ab3f",
+    "results/e5v2/stage4/original/protocol.json": "65e69474727ce48a8306006e82a21be85a0caba428e42efc1bb0751eb073e55e",
+    "results/e5v2/stage4/original/selection.json": "482e4701370cddfc0ea839832d2db7a621ce4713f12032b0e3813914bb024066",
+    "results/e5v2/stage4/original/summary.csv": "cd91d16e53e9654833ddc6082b216a15a89d611e5d113f753d4f17ddfc1dbf59",
+    "results/e5v2/stage4/policy/decisions.json": "6624e1ceca6e5ab946a921e7972e7f4cde4993f974924d996e9b988febe31ddb",
+    "results/e5v2/stage4/policy/emollama_chat_7b_top10_n1.5_R0_choices.csv": "f50673d3f24be42c8c27d296c61caf4d68be5b0c3b6747af13e1a1be985eec2e",
+    "results/e5v2/stage4/policy/emollama_chat_7b_top10_n1.5_R1_choices.csv": "3eac4b6f548e600c24368037a6bc845825414c9e932041117b39bb9ba2cc8443",
+    "results/e5v2/stage4/policy/emollama_chat_7b_top10_n1.5_R2_choices.csv": "e533d19054b7f723918b575910774cb8fed15109cba00e47570110fbce8349d1",
+    "results/e5v2/stage4/policy/llama31_8b_full_x0.5_R0_choices.csv": "21de94b2fcfed06eaa586809fd73b2d40b2e982c5fbc6620f41aabca141b7270",
+    "results/e5v2/stage4/policy/llama31_8b_full_x0.5_R1+hinglish_choices.csv": "45511cff89c9a948a33e7e52abbafb4d5110679b6b23e72b505b3bdba358e972",
+    "results/e5v2/stage4/policy/llama31_8b_full_x0.5_R1_choices.csv": "4d0f35bc966e5c623564f9404ae4d7b93d9ebea5cb585cc548ab704076ffe188",
+    "results/e5v2/stage4/policy/llama31_8b_full_x0.5_R2+hinglish_choices.csv": "53b4dd604d71f3177f8cd4d9c87edb8188df300be0ab5fb165dab04219045985",
+    "results/e5v2/stage4/policy/llama31_8b_full_x0.5_R2_choices.csv": "96b37c798f558525a8b8a273c4b996b3ba18911f07a6346d35e6ee3655aa7503",
+    "results/e5v2/stage4/policy/llama31_8b_late_n1.0_R0_choices.csv": "313fae89dc4adc3082acb1f287e5d7ea1643ca455e038e75981ddb582fb13d6c",
+    "results/e5v2/stage4/policy/llama31_8b_late_n1.0_R1+hinglish_choices.csv": "f29ff6fc73de00b82d335edae6ce56c92032957fa84ba1e80cd4e9782d891a47",
+    "results/e5v2/stage4/policy/llama31_8b_late_n1.0_R1_choices.csv": "f5f9289c619d4f5462d326d1a4741609363fd0be2a2b3f44515d1799e7455d58",
+    "results/e5v2/stage4/policy/llama31_8b_late_n1.0_R2+hinglish_choices.csv": "a8f21d95b29f34416921aa091778d137b8191d3d7543955119bca3786dfb17a3",
+    "results/e5v2/stage4/policy/llama31_8b_late_n1.0_R2_choices.csv": "753ea321e9ef9819bb33bcb3883a5b660fdf495d1f6376ec9db6866f1c23acd5",
+    "results/e5v2/stage4/policy/policies.csv": "3de928acca2509eab368459ecf60edfe065faf67cc2a6440b6a7521b8631244c",
+    "results/e5v2/stage4/policy/sarvam_30b_full_x1.0_first24_R0_choices.csv": "0148744533500486d6d07207c11e98cac258a1d3dcb15d85171c0cd40863aaa4",
+    "results/e5v2/stage4/policy/sarvam_30b_full_x1.0_first24_R1_choices.csv": "8a4cc5e3b1d7eec86dd55f951b9aeef04eef9160c6538dea07dc9c22d1d00dd2",
+    "results/e5v2/stage4/policy/sarvam_30b_full_x1.0_first24_R2_choices.csv": "02e34135cbaf007672836e59d2bb51b2236ff968d6edbc7a0d9e138600b85506"
+  },
+  "note": "Nothing about held-out v2 replies was seen before this freeze; no configuration may change after it."
+}

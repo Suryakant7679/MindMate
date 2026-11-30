@@ -1,0 +1,5 @@
+model,E3 (single row),E4 batch row 0,E5-v1 batch row 0,E5-v1 batch row 0 (x0.50),E5-v1 batch row 0 (x0.75),Stage 3 batch row 0,messages_with_divergent_pair
+llama31_8b,210,210,32.0,123,123,210,119
+emollama_chat_7b,210,210,32.0,123,123,210,95
+llama2_13b_chat,210,210,0.0,123,123,210,113
+sarvam_30b,175,210,23.0,123,123,210,203

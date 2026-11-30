@@ -1,0 +1,25 @@
+a,b,identical,model
+E3 (single row),E4 batch row 0,0.06285714285714286,sarvam_30b
+E3 (single row),E5-v1 batch row 0 (x0.50),0.07317073170731707,sarvam_30b
+E3 (single row),E5-v1 batch row 0 (x0.75),0.07317073170731707,sarvam_30b
+E3 (single row),Stage 3 batch row 0,0.07428571428571429,sarvam_30b
+E4 batch row 0,E3 (single row),0.06285714285714286,sarvam_30b
+E4 batch row 0,E5-v1 batch row 0,1.0,sarvam_30b
+E4 batch row 0,E5-v1 batch row 0 (x0.50),1.0,sarvam_30b
+E4 batch row 0,E5-v1 batch row 0 (x0.75),1.0,sarvam_30b
+E4 batch row 0,Stage 3 batch row 0,0.05714285714285714,sarvam_30b
+E5-v1 batch row 0,E4 batch row 0,1.0,sarvam_30b
+E5-v1 batch row 0,Stage 3 batch row 0,0.0,sarvam_30b
+E5-v1 batch row 0 (x0.50),E3 (single row),0.07317073170731707,sarvam_30b
+E5-v1 batch row 0 (x0.50),E4 batch row 0,1.0,sarvam_30b
+E5-v1 batch row 0 (x0.50),E5-v1 batch row 0 (x0.75),1.0,sarvam_30b
+E5-v1 batch row 0 (x0.50),Stage 3 batch row 0,0.08130081300813008,sarvam_30b
+E5-v1 batch row 0 (x0.75),E3 (single row),0.07317073170731707,sarvam_30b
+E5-v1 batch row 0 (x0.75),E4 batch row 0,1.0,sarvam_30b
+E5-v1 batch row 0 (x0.75),E5-v1 batch row 0 (x0.50),1.0,sarvam_30b
+E5-v1 batch row 0 (x0.75),Stage 3 batch row 0,0.08130081300813008,sarvam_30b
+Stage 3 batch row 0,E3 (single row),0.07428571428571429,sarvam_30b
+Stage 3 batch row 0,E4 batch row 0,0.05714285714285714,sarvam_30b
+Stage 3 batch row 0,E5-v1 batch row 0,0.0,sarvam_30b
+Stage 3 batch row 0,E5-v1 batch row 0 (x0.50),0.08130081300813008,sarvam_30b
+Stage 3 batch row 0,E5-v1 batch row 0 (x0.75),0.08130081300813008,sarvam_30b

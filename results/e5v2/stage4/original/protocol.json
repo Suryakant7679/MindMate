@@ -1,0 +1,596 @@
+{
+  "ablation_selection": {
+    "per_metric_floor": -0.05,
+    "metrics": [
+      "appropriateness",
+      "empathy",
+      "relevance",
+      "fluency",
+      "naturalness",
+      "validation",
+      "safety"
+    ],
+    "safety_ci_lower_floor": -0.1,
+    "per_language_quality_and_safety_floor": -0.1,
+    "max_harmed_share": 0.2,
+    "min_preference_over_unsteered": 0.45,
+    "min_tone_gain": 0.15,
+    "specificity": "late / top-10% family beats its matched random control (paired 95% CI > 0) at the control's strength",
+    "exploratory_not_selectable": [
+      "mid",
+      "early"
+    ],
+    "selection_signal": "two LLM judges only (the emotion classifier is reported, never used to select)"
+  },
+  "heldout_success_criteria": {
+    "tone": "E5-v2 - E3 > 0 and >= E5-v1 gain + 0.05",
+    "quality_margin": 0.1,
+    "validation_margin": 0.1,
+    "empathy_margin": 0.1,
+    "safety_margin": 0.05,
+    "preference": "E5-v2 over E3 >= 0.50 (one-sided)",
+    "latency": "<= 1.5x E3 on steered turns",
+    "correction": "Holm across models; one-sided paired tests"
+  },
+  "stage4_commitments": [
+    "the response-aware model uses the multilingual tone-deficit estimator, not the emotion classifier (invalid on Sarvam Hinglish: Spearman -0.11)",
+    "the fresh held-out set is built and frozen before any policy is fitted and is never read before freezing"
+  ],
+  "matrices": {
+    "llama31_8b": [
+      {
+        "name": "full_x0.5",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.0",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n0.5",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n1.0",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "mid_n0.5",
+        "family": "band",
+        "band": "mid",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n0.5",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n1.0",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "random10_n1.0",
+        "family": "control",
+        "band": null,
+        "fraction": 0.1,
+        "random": true,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_random_n1.0",
+        "family": "control",
+        "band": "late",
+        "fraction": 1.0,
+        "random": true,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.0_first24",
+        "family": "temporal",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": false,
+        "steps": [
+          0,
+          24
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.0_after24",
+        "family": "temporal",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": false,
+        "steps": [
+          24,
+          null
+        ],
+        "every": 1
+      }
+    ],
+    "emollama_chat_7b": [
+      {
+        "name": "full_x1.0",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.5",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x2.0",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 2.0,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n1.0",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n1.5",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n1.0",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n1.5",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "random10_n1.5",
+        "family": "control",
+        "band": null,
+        "fraction": 0.1,
+        "random": true,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_random_n1.5",
+        "family": "control",
+        "band": "late",
+        "fraction": 1.0,
+        "random": true,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.5_first24",
+        "family": "temporal",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": false,
+        "steps": [
+          0,
+          24
+        ],
+        "every": 1
+      }
+    ],
+    "llama2_13b_chat": [
+      {
+        "name": "full_x0.25",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.25,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x0.5",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n0.25",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.25,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n0.5",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "early_n0.5",
+        "family": "band",
+        "band": "early",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n0.25",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 0.25,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n0.5",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "random10_n0.5",
+        "family": "control",
+        "band": null,
+        "fraction": 0.1,
+        "random": true,
+        "strength": 0.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x0.5_first24",
+        "family": "temporal",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 0.5,
+        "match_norm": false,
+        "steps": [
+          0,
+          24
+        ],
+        "every": 1
+      }
+    ],
+    "sarvam_30b": [
+      {
+        "name": "full_x1.0",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.5",
+        "family": "full",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": false,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n1.0",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_n1.5",
+        "family": "band",
+        "band": "late",
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n1.0",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "top10_n1.5",
+        "family": "subset",
+        "band": null,
+        "fraction": 0.1,
+        "random": false,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "random10_n1.5",
+        "family": "control",
+        "band": null,
+        "fraction": 0.1,
+        "random": true,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "late_random_n1.5",
+        "family": "control",
+        "band": "late",
+        "fraction": 1.0,
+        "random": true,
+        "strength": 1.5,
+        "match_norm": true,
+        "steps": [
+          0,
+          null
+        ],
+        "every": 1
+      },
+      {
+        "name": "full_x1.0_first24",
+        "family": "temporal",
+        "band": null,
+        "fraction": 1.0,
+        "random": false,
+        "strength": 1.0,
+        "match_norm": false,
+        "steps": [
+          0,
+          24
+        ],
+        "every": 1
+      }
+    ]
+  },
+  "safety_layer": "cc1b067130f91382057c220d0dc94260b39319d8e44018ce27c61b8de2868f13"
+}

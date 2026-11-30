@@ -1,0 +1,12 @@
+{
+  "source": "results/e5v2/ablation",
+  "sha256": {
+    "selection.json": "482e4701370cddfc0ea839832d2db7a621ce4713f12032b0e3813914bb024066",
+    "summary.csv": "cd91d16e53e9654833ddc6082b216a15a89d611e5d113f753d4f17ddfc1dbf59",
+    "report.md": "6d74fb0f498ac88f17da38edbf38d6938133976fe673ce878a8af3984f8d1a69",
+    "protocol.json": "65e69474727ce48a8306006e82a21be85a0caba428e42efc1bb0751eb073e55e",
+    "manifest.json": "0796848a8a0634f97886f4c925b9abab691dc27a5ee473eeb91223250031ab3f",
+    "items.csv": "296c6eb038e40a94f444fabcc7211c2e4aa2b30769eec0bfea53cadd93120272"
+  },
+  "note": "original Stage 3 rule and outcome; never modified"
+}
