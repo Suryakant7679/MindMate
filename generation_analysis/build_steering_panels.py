@@ -29,6 +29,8 @@ import numpy as np
 import torch
 from tqdm.auto import tqdm
 
+from experiment_model import dense_weight
+
 from .common import (MODEL_ID, NEUTRAL, RESULTS_DIR, input_device, load_model, model_layers, prompt_token_ids,
                      read_json, read_jsonl, special_token_ids, top_k, write_json)
 
@@ -106,7 +108,7 @@ def main() -> None:
         e = labels.index(emotion)
         panels[emotion] = {}
         for layer in range(first, last + 1):
-            weight = layers[layer].mlp.down_proj.weight.float()                     # [hidden, neurons]
+            weight = dense_weight(layers[layer].mlp.down_proj).float()              # [hidden, neurons] (4-bit dequantized)
             direction = torch.as_tensor(residual[e, layer + 1] - residual[neutral, layer + 1],
                                         dtype=torch.float32, device=weight.device)
             unit = direction / direction.norm()

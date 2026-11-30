@@ -24,7 +24,7 @@ This script only selects and characterizes ONE neuron.
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, dense_weight, linear_shape)
 
 import argparse
 import json
@@ -1417,12 +1417,13 @@ print("=" * 90)
 
 
 down_weight = (
-    layers[
-        BEST_LAYER_IDX
-    ]
-    .mlp
-    .down_proj
-    .weight
+    dense_weight(
+        layers[
+            BEST_LAYER_IDX
+        ]
+        .mlp
+        .down_proj
+    )
     .detach()
     .float()
     .cpu()

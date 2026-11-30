@@ -100,6 +100,65 @@ def _thinking_default() -> None:
 _thinking_default()
 
 
+def _quantized_loading() -> None:
+    """Load the experiment model in 4-bit NF4 wherever a script calls ``from_pretrained`` itself.
+
+    The recognition and masking scripts (inspect_llama_architecture.py, generate_full_selectivity.py, 05_-20_*) load the
+    checkpoint directly in bf16, which is right for Llama 3.1, Llama-2 and EmoLLaMA.  Sarvam-M is 47 GB in bf16 and does
+    not fit the 48 GB GPU, so for a generic-runtime model configured with ``load_in_4bit`` the same NF4 settings as
+    ``generation_analysis.common.load_model`` (and the chat backend) are added -- for this model's checkpoint only, and
+    only when the caller passed no quantization of its own.  Scripts that read weight matrices use ``dense_weight`` /
+    ``linear_shape``, which undo the 4-bit packing.
+    """
+    if not EXPERIMENT_SPEC.config.load_in_4bit or EXPERIMENT_SPEC.runtime != "generic":
+        return
+    from transformers import PreTrainedModel
+    original = PreTrainedModel.from_pretrained.__func__
+    if getattr(original, "_mindmate_4bit", False):
+        return
+    name = EXPERIMENT_MODEL_ID.rstrip("/").split("/")[-1].lower()
+
+    def from_pretrained(cls, pretrained_model_name_or_path, *args, **kwargs):
+        if (name in str(pretrained_model_name_or_path).lower() and kwargs.get("quantization_config") is None
+                and not kwargs.get("load_in_4bit") and not kwargs.get("load_in_8bit")):
+            import torch
+            from transformers import BitsAndBytesConfig
+            kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=torch.bfloat16)
+            if kwargs.get("device_map") in (None, "auto"):
+                kwargs["device_map"] = {"": torch.cuda.current_device()}       # the whole model on the GPU, no offload
+        return original(cls, pretrained_model_name_or_path, *args, **kwargs)
+
+    from_pretrained._mindmate_4bit = True  # type: ignore[attr-defined]
+    PreTrainedModel.from_pretrained = classmethod(from_pretrained)  # type: ignore[method-assign]
+
+
+_quantized_loading()
+
+
+def dense_weight(linear):
+    """A linear layer's weight as a dense ``[out_features, in_features]`` tensor.
+
+    A bitsandbytes 4-bit weight is stored packed (shape ``[n/2, 1]``, uint8); reading it as a matrix gives wrong numbers
+    without any error.  It is dequantized here.  Any other weight is returned unchanged, so results for the bf16 models
+    are identical to before.
+    """
+    weight = linear.weight
+    state = getattr(weight, "quant_state", None)
+    if state is None:
+        return weight
+    import bitsandbytes.functional as bnb_functional
+    return bnb_functional.dequantize_4bit(weight.data, state)
+
+
+def linear_shape(linear) -> list[int]:
+    """``[out_features, in_features]`` of a linear layer (correct for 4-bit packed weights too)."""
+    if getattr(getattr(linear, "weight", None), "quant_state", None) is not None:
+        return [int(linear.out_features), int(linear.in_features)]
+    return list(linear.weight.shape)
+
+
 def require_downloaded() -> None:
     """Experiments never download weights implicitly."""
     if not is_downloaded(EXPERIMENT_MODEL_ID) and os.environ.get("MINDMATE_ALLOW_DOWNLOAD") != "1":

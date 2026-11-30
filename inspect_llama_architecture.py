@@ -8,7 +8,7 @@ parameters; that option needs enough RAM/VRAM for the checkpoint.
 """
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, dense_weight, linear_shape)
 
 import argparse
 import json
@@ -42,11 +42,11 @@ def layer_report(layer: Any, index: int) -> dict[str, Any]:
         "input_layernorm": type(layer.input_layernorm).__name__,
         "post_attention_layernorm": type(layer.post_attention_layernorm).__name__,
         "attention_projections": {
-            name: list(getattr(attention, name).weight.shape)
+            name: linear_shape(getattr(attention, name))
             for name in ("q_proj", "k_proj", "v_proj", "o_proj")
         },
         "mlp_projections": {
-            name: list(getattr(mlp, name).weight.shape)
+            name: linear_shape(getattr(mlp, name))
             for name in ("gate_proj", "up_proj", "down_proj")
         },
         "mlp_neurons": int(mlp.down_proj.in_features),

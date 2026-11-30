@@ -50,7 +50,7 @@ All reported cosines and angles are calculated from the original
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, dense_weight, linear_shape)
 
 import argparse
 import json
@@ -411,24 +411,24 @@ if (
 
 
 hidden_size = int(
-    layers[
-        LAYER_IDX
-    ]
-    .mlp
-    .down_proj
-    .weight
-    .shape[0]
+    linear_shape(
+        layers[
+            LAYER_IDX
+        ]
+        .mlp
+        .down_proj
+    )[0]
 )
 
 
 mlp_width = int(
-    layers[
-        LAYER_IDX
-    ]
-    .mlp
-    .down_proj
-    .weight
-    .shape[1]
+    linear_shape(
+        layers[
+            LAYER_IDX
+        ]
+        .mlp
+        .down_proj
+    )[1]
 )
 
 

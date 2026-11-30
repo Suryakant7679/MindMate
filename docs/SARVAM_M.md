@@ -38,6 +38,21 @@ both `check_registration()` calls pass.
 - **`neuron_validation.MODELS` and `freeze_v2.MODELS`:** include `sarvam_m` and use the generic (Llama-style) path.
 - **Phases 4–6:** E5-v1 and confirmatory runs for Sarvam-M must also leave the locked files unchanged. Their
   per-model settings will go in new, separately registered files.
+- **4-bit loading (found in the smoke test, 2026-11-30):**
+  - The 19 recognition and masking scripts call `from_pretrained` themselves, in bf16. Sarvam-M (47 GB) does not fit
+    the 48 GB GPU that way; it spilled to the CPU.
+  - `experiment_model` now adds the same NF4 settings as `common.load_model`. This applies to Sarvam-M's checkpoint
+    only, and only when a script passes no quantization of its own.
+  - 4-bit weights are stored packed, so code that reads weight matrices now uses `dense_weight()` (dequantized) or
+    `linear_shape()`. These are `build_steering_panels.py` (panel construction), `13_`, `16_`, `18_` and
+    `inspect_llama_architecture.py`. Without this, panels would have been built from packed bytes, with no error.
+  - For the bf16 models both helpers return the original tensor and shape, so their results are unchanged.
+  - Tested on a small random Mistral model:
+    - dequantized weights correlate 0.996 with the originals;
+    - forward passes and `down_proj` hooks work;
+    - other checkpoints stay bf16.
+  - Sarvam-M, like Sarvam-30B, is analysed in 4-bit; the Llama-family models are analysed in bf16. Report this as a
+    difference.
 - **Tokenizer:** transformers warns about a "Mistral regex" bug. Checked: the pre-tokenizer is identical with and
   without `fix_mistral_regex`, and 12,213 project messages tokenize identically, so no change is needed.
 
