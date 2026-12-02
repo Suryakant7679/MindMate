@@ -141,7 +141,7 @@ results/sarvam1_steering/19_top_joy_actuator_tests/
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, dense_weight, encode_steering_prompt, linear_shape)
 
 import argparse
 import json
@@ -520,20 +520,20 @@ NUM_LAYERS = len(
 
 
 HIDDEN_SIZE = int(
-    layers[0]
-    .mlp
-    .down_proj
-    .weight
-    .shape[0]
+    linear_shape(
+        layers[0]
+        .mlp
+        .down_proj
+    )[0]
 )
 
 
 MLP_WIDTH = int(
-    layers[0]
-    .mlp
-    .down_proj
-    .weight
-    .shape[1]
+    linear_shape(
+        layers[0]
+        .mlp
+        .down_proj
+    )[1]
 )
 
 
@@ -554,10 +554,7 @@ print(
 # TOKENIZE PROMPT
 # ============================================================
 
-encoded_prompt = tokenizer(
-    args.prompt,
-    return_tensors="pt",
-)
+encoded_prompt = encode_steering_prompt(tokenizer, args.prompt)   # raw text; one chat user turn for Sarvam-M
 
 
 PROMPT_IDS = (

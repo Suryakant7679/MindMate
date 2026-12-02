@@ -1,6 +1,7 @@
 # Sarvam-M 24B: replication through the full pipeline
 
-**Status (2026-11-30):** set up, not yet run. Sarvam-M is the fifth model. It is a dense model of the Mistral
+**Status (2026-12-02):** smoke and recognition done. Masking scripts 06_–13_ done; the run stopped in 15_ (see "First
+full run" below) and resumes with `bash run_sarvam_m_full.sh masking_rest …`. Sarvam-M is the fifth model. It is a dense model of the Mistral
 architecture with Hindi and Hinglish support.
 
 ## Why Sarvam-M
@@ -53,6 +54,20 @@ both `check_registration()` calls pass.
     - other checkpoints stay bf16.
   - Sarvam-M, like Sarvam-30B, is analysed in 4-bit; the Llama-family models are analysed in bf16. Report this as a
     difference.
+- **First full run (stopped 2026-12-02 14:06, after ~44 h of masking):**
+  - **Weight reads missed in 15_, 17_ and 19_.** The audit of scripts that read weight matrices had been cut short, so
+    these three still read packed 4-bit weights. 15_ failed at once (hidden size read as 83,886,080). They now use
+    `dense_weight` / `linear_shape`. `dense_weight` keeps the last dequantized matrix, because 17_ reads one column
+    per neuron. Scripts 06_–13_ read no weights directly (13_ was already fixed), so their results stand.
+  - **Raw prompts give Sarvam-M empty replies.** The single-neuron scripts 14_, 15_, 16_ and 19_ continue a raw text
+    prompt with no chat template. Sarvam-M's first token for it is end-of-sequence, so 14_ recorded a one-token,
+    empty reply at every α. The other four models all continued the text for 80 tokens.
+    - For Sarvam-M only (`experiment_model.CHAT_WRAPPED_PROMPT_MODELS`), these scripts now give the same text as one
+      chat user turn (reasoning off).
+    - Llama 3.1, Llama-2 and EmoLLaMA still get byte-identical raw prompts (checked).
+    - The empty raw-prompt result is kept in `results/sarvam_m_24b_steering/14_single_joy_neuron_steering_raw_prompt`.
+    - Report this as a protocol difference: Sarvam-M's single-neuron results come from a chat-formatted prompt.
+  - The `masking_rest` stage reruns 14_–20_ only.
 - **Tokenizer:** transformers warns about a "Mistral regex" bug. Checked: the pre-tokenizer is identical with and
   without `fix_mistral_regex`, and 12,213 project messages tokenize identically, so no change is needed.
 

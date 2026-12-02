@@ -61,7 +61,7 @@ Outputs:
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, dense_weight, encode_steering_prompt, linear_shape)
 
 import argparse
 import json
@@ -352,24 +352,24 @@ if LAYER_IDX >= len(layers):
 
 
 hidden_size = int(
-    layers[
-        LAYER_IDX
-    ]
-    .mlp
-    .down_proj
-    .weight
-    .shape[0]
+    linear_shape(
+        layers[
+            LAYER_IDX
+        ]
+        .mlp
+        .down_proj
+    )[0]
 )
 
 
 mlp_width = int(
-    layers[
-        LAYER_IDX
-    ]
-    .mlp
-    .down_proj
-    .weight
-    .shape[1]
+    linear_shape(
+        layers[
+            LAYER_IDX
+        ]
+        .mlp
+        .down_proj
+    )[1]
 )
 
 
@@ -387,12 +387,13 @@ print(
 # ============================================================
 
 down_weight = (
-    layers[
-        LAYER_IDX
-    ]
-    .mlp
-    .down_proj
-    .weight
+    dense_weight(
+        layers[
+            LAYER_IDX
+        ]
+        .mlp
+        .down_proj
+    )
     .detach()
     .float()
     .cpu()
@@ -1207,10 +1208,7 @@ steering_handle = (
 # PROMPT TOKENIZATION
 # ============================================================
 
-prompt_encoding = tokenizer(
-    args.prompt,
-    return_tensors="pt",
-)
+prompt_encoding = encode_steering_prompt(tokenizer, args.prompt)   # raw text; one chat user turn for Sarvam-M
 
 
 prompt_ids = (

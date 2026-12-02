@@ -148,8 +148,16 @@ def dense_weight(linear):
     state = getattr(weight, "quant_state", None)
     if state is None:
         return weight
-    import bitsandbytes.functional as bnb_functional
-    return bnb_functional.dequantize_4bit(weight.data, state)
+    # Scripts read one column per neuron inside loops (17_rank_all_joy_actuator_neurons.py), so the last dequantized
+    # matrix is kept: weights are never modified in place, and one [hidden, width] bf16 matrix is ~0.3 GB.
+    key = (id(weight), weight.data.data_ptr())
+    if _DENSE_CACHE.get("key") != key:
+        import bitsandbytes.functional as bnb_functional
+        _DENSE_CACHE.update(key=key, value=bnb_functional.dequantize_4bit(weight.data, state))
+    return _DENSE_CACHE["value"]
+
+
+_DENSE_CACHE: dict = {}
 
 
 def linear_shape(linear) -> list[int]:
@@ -157,6 +165,25 @@ def linear_shape(linear) -> list[int]:
     if getattr(getattr(linear, "weight", None), "quant_state", None) is not None:
         return [int(linear.out_features), int(linear.in_features)]
     return list(linear.weight.shape)
+
+
+# Models that end a raw (non-chat) prompt at once.  The single-neuron scripts (14_, 15_, 16_, 19_) continue a raw text
+# prompt; for Sarvam-M the first generated token is EOS, so every reply was empty at every alpha (the raw-prompt run
+# is kept in results/sarvam_m_24b_steering/14_single_joy_neuron_steering_raw_prompt).  For these models the same text
+# is given as one chat user turn instead.  The four original models keep the raw prompt, so their results are unchanged.
+CHAT_WRAPPED_PROMPT_MODELS = {"sarvam_m"}
+PROMPT_FORMAT = "chat_user_turn" if EXPERIMENT_KEY in CHAT_WRAPPED_PROMPT_MODELS else "raw_text"
+
+
+def encode_steering_prompt(tokenizer, text: str):
+    """``tokenizer(text, return_tensors="pt")`` -- or, for a model in ``CHAT_WRAPPED_PROMPT_MODELS``, the same text as a
+    single user turn of the model's chat template (reasoning off as configured; no extra BOS)."""
+    if PROMPT_FORMAT == "raw_text":
+        return tokenizer(text, return_tensors="pt")
+    flag = EXPERIMENT_SPEC.config.enable_thinking
+    prompt = tokenizer.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
+                                           tokenize=False, **({} if flag is None else {"enable_thinking": flag}))
+    return tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
 
 
 def require_downloaded() -> None:

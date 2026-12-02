@@ -50,7 +50,7 @@ All reported cosines and angles are calculated from the original
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG, dense_weight, linear_shape)
+                              EXPERIMENT_TAG, dense_weight, encode_steering_prompt, linear_shape)
 
 import argparse
 import json
@@ -614,10 +614,7 @@ steering_handle = (
 # TOKENIZE PROMPT
 # ============================================================
 
-encoded = tokenizer(
-    args.prompt,
-    return_tensors="pt",
-)
+encoded = encode_steering_prompt(tokenizer, args.prompt)   # raw text; one chat user turn for Sarvam-M
 
 
 prompt_ids = (

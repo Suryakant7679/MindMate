@@ -34,7 +34,7 @@ We record:
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, encode_steering_prompt)
 
 import argparse
 import json
@@ -666,10 +666,7 @@ def generate_with_alpha(
     max_new_tokens,
 ):
 
-    encoded = tokenizer(
-        prompt,
-        return_tensors="pt",
-    )
+    encoded = encode_steering_prompt(tokenizer, prompt)       # raw text; one chat user turn for Sarvam-M
 
 
     prompt_ids = (
@@ -1082,10 +1079,7 @@ def calculate_response_nll(
     ] = False
 
 
-    prompt_ids = tokenizer(
-        prompt,
-        return_tensors="pt",
-    )[
+    prompt_ids = encode_steering_prompt(tokenizer, prompt)[
         "input_ids"
     ][0].to(
         DEVICE

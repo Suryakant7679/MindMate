@@ -80,7 +80,7 @@ It selects better candidates for the next steering experiment.
 
 from __future__ import annotations
 from experiment_model import (EXPERIMENT_MLP_WIDTH, EXPERIMENT_MODEL_ID, EXPERIMENT_NUM_LAYERS,  # noqa: E402,F401
-                              EXPERIMENT_TAG)
+                              EXPERIMENT_TAG, dense_weight, linear_shape)
 
 import argparse
 import json
@@ -682,20 +682,20 @@ num_layers = len(
 
 
 hidden_size = int(
-    layers[0]
-    .mlp
-    .down_proj
-    .weight
-    .shape[0]
+    linear_shape(
+        layers[0]
+        .mlp
+        .down_proj
+    )[0]
 )
 
 
 mlp_width = int(
-    layers[0]
-    .mlp
-    .down_proj
-    .weight
-    .shape[1]
+    linear_shape(
+        layers[0]
+        .mlp
+        .down_proj
+    )[1]
 )
 
 
@@ -1668,12 +1668,13 @@ for _, row in (
     # --------------------------------------------------------
 
     write_vector = (
-        layers[
-            layer_idx
-        ]
-        .mlp
-        .down_proj
-        .weight[
+        dense_weight(
+            layers[
+                layer_idx
+            ]
+            .mlp
+            .down_proj
+        )[
             :,
             neuron_idx
         ]
@@ -2581,12 +2582,13 @@ if best_positive_actuator is not None:
 
 
     best_write_direction = (
-        layers[
-            best_layer_idx
-        ]
-        .mlp
-        .down_proj
-        .weight[
+        dense_weight(
+            layers[
+                best_layer_idx
+            ]
+            .mlp
+            .down_proj
+        )[
             :,
             best_neuron_idx
         ]

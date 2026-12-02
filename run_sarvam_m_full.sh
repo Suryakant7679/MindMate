@@ -10,6 +10,7 @@
 #   smoke        architecture check with weights + 3 steering-modes replies (minutes; run this first)
 #   recognition masking generation panels causal calibrate install heldout judge2 export
 #                the per-model pipeline (run_model_pipeline.sh), one stage at a time
+#   masking_rest scripts 14_-20_ of the masking stage only (resume after 06_-13_ have finished)
 #   freeze       snapshot the installed panels, policy and evidence (needed by the two-judge studies)
 #   twojudge     why contexts were rejected, two-judge consensus policy, second held-out comparison
 #   v3           prompt ablation and steering-method comparison (calibration messages)
@@ -57,6 +58,16 @@ for text in ("I have been feeling really low and cannot sleep.", "Aaj bahut akel
 print("smoke OK")' ;;
     recognition|masking|generation|panels|causal|calibrate|install|heldout|judge2|export)
         run "$STAGE" bash run_model_pipeline.sh "$MODEL" "$STAGE" ;;
+    masking_rest)
+        # The rest of the masking stage, from 14_ on: the first run (2026-12-02) finished 06_-13_ (~44 h) and stopped
+        # in 15_ on packed 4-bit weights.  14_ reruns because its raw prompt gave Sarvam-M empty replies (see
+        # experiment_model.CHAT_WRAPPED_PROMPT_MODELS).  Same scripts and arguments as run_model_pipeline.sh masking.
+        for SCRIPT in 14_single_joy_neuron_steering.py 15_direction_and_logit_analysis.py \
+                      16_visualize_steering_direction.py 17_rank_all_joy_actuator_neurons.py \
+                      18_rank_all_top1pct_joy_actuators.py 19_test_top_joy_actuators.py \
+                      20_llama_recognition_generation_overlap.py; do
+            run masking python3 "$SCRIPT"
+        done ;;
     freeze)
         if [[ -f results/frozen_v2/${TAG}/manifest.json ]]; then
             run freeze python3 -m generation_analysis.freeze_v2 --verify --models "$MODEL"
